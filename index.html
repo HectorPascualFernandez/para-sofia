@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adviento para Sofía</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3a0d1f;--bg2:#52142d;--ink:#fbeef0;--soft:#e7b9c4;--paper:#f7dfe3;--paper2:#efc9d0;--red:#b3203d;--gold:#e9b45a;--inside:#2a0816}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%);background-color:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+.garland{display:block;width:100%;height:96px}
+header{max-width:1100px;margin:0 auto;padding:4px max(5vw,16px) 18px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
+h1{font:400 clamp(38px,6vw,56px)/1.05 "DM Serif Display",Georgia,serif;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--soft);font-size:17px}
+.today{font-weight:800;color:var(--gold);font-size:17px;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px) 56px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(96px,13vw,140px);grid-auto-flow:dense;gap:12px;padding:14px;border-radius:14px;background:var(--inside);box-shadow:inset 0 0 0 2px #ffffff14}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.door{position:relative;border:0;padding:0;background:var(--inside);border-radius:8px;cursor:pointer;perspective:700px;font:inherit;color:inherit}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{position:absolute;inset:0;border-radius:8px;display:grid;place-items:center;align-content:center;gap:6px;background:linear-gradient(160deg,#4a1229,#24060f);box-shadow:inset 0 3px 10px #0008}
+.in svg{width:34px;height:34px;fill:var(--gold)}
+.in b{font-size:13px;font-weight:800;color:var(--soft)}
+.leaf{position:absolute;inset:0;border-radius:8px;background:linear-gradient(150deg,var(--paper),var(--paper2));transform-origin:left center;transition:transform .7s cubic-bezier(.3,.7,.2,1);backface-visibility:hidden;box-shadow:0 2px 0 #0003,inset 0 0 0 1px #fff6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.leaf::before{content:"";position:absolute;inset:6px;border:1.5px dashed #b3203d55;border-radius:5px}
+.leaf::after{content:"";position:absolute;right:10px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#b3203d88}
+.num{font:400 clamp(34px,5vw,54px)/1 "DM Serif Display",Georgia,serif;color:var(--red)}
+.h2 .num,.w2 .num{font-size:clamp(48px,7vw,80px)}
+.dots{position:absolute;inset:0;opacity:.35}
+.door.open .leaf{transform:rotateY(-108deg)}
+.door.locked{cursor:not-allowed}
+.door.locked .leaf{filter:saturate(.75) brightness(.92)}
+.door.now .leaf{box-shadow:0 0 0 3px var(--gold),0 0 24px #e9b45a66}
+.door.shake .leaf{animation:shake .4s}
+@keyframes shake{25%{transform:rotateY(-8deg)}60%{transform:rotateY(5deg)}}
+.note{margin:14px 2px 0;color:var(--soft);font-size:14px;min-height:22px}
+.preview{background:var(--gold);color:#2a0816;font-weight:600;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.preview[hidden]{display:none}
+.veil{position:fixed;inset:0;background:#14030acc;display:grid;place-items:center;padding:16px;z-index:5}
+.veil[hidden]{display:none}
+.card{position:relative;width:min(560px,100%);max-height:calc(100svh - 32px);overflow:auto;background:linear-gradient(170deg,#fff6f7,var(--paper));color:#3a0d1f;border-radius:14px;padding:28px clamp(20px,4vw,36px) 30px;box-shadow:0 20px 60px #0009;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{transform:scale(.9) translateY(14px);opacity:0}}
+.card .day{font:400 15px/1 "Nunito Sans",sans-serif;font-weight:800;color:var(--red);margin:0 0 8px}
+.card h2{font:400 clamp(28px,5vw,38px)/1.1 "DM Serif Display",Georgia,serif;margin:0 0 16px;text-wrap:balance}
+.card p{margin:0 0 12px;font-size:17px}
+.card .quote{font:400 clamp(24px,4.4vw,32px)/1.25 "DM Serif Display",Georgia,serif;text-wrap:balance;margin:6px 0 14px}
+.card img,.card video{display:block;width:100%;max-height:60svh;object-fit:contain;border-radius:10px;background:#3a0d1f;margin:0 0 14px}
+.card audio{width:100%;margin:6px 0 14px}
+.card a.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;text-decoration:none}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:#b3203d18;color:#3a0d1f;font-size:26px;line-height:1;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--red)}
+.wa{display:flex;flex-direction:column;gap:6px;background:#efe4dc;border-radius:12px;padding:14px 12px;margin:0 0 10px}
+.bub{max-width:85%;padding:7px 11px 8px;border-radius:10px;font-size:16px;line-height:1.4;box-shadow:0 1px 0 #0001;overflow-wrap:anywhere}
+.bub .who{display:block;font-size:13px;font-weight:800;margin-bottom:1px}
+.bub.me{align-self:flex-end;background:#d9fdd3;border-top-right-radius:2px}
+.bub.me .who{color:#1f7a55}
+.bub.her{align-self:flex-start;background:#fff;border-top-left-radius:2px}
+.bub.her .who{color:var(--red)}
+.src{font-size:14px!important;color:#7a4a58;font-weight:600;margin-top:-4px!important}
+.card.wide{width:min(760px,100%)}
+.card h3{font:400 24px/1.15 "DM Serif Display",Georgia,serif;margin:26px 0 12px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin:14px 0 4px}
+.big div{background:#3a0d1f;color:#fbeef0;border-radius:10px;padding:14px 14px 12px}
+.big b{display:block;font:400 clamp(30px,5vw,40px)/1 "DM Serif Display",Georgia,serif;color:var(--gold);white-space:nowrap}
+.big span{display:block;font-size:14px;line-height:1.3;margin-top:6px}
+.drow{margin:0 0 14px}
+.dt{font-weight:800;margin:0 0 5px!important;font-size:16px!important}
+.dbar{display:flex;border-radius:8px;overflow:hidden;font-size:14px;font-weight:700}
+.dbar span{padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbar span:last-child{flex:1;text-align:right}
+.dbar .s{background:var(--red);color:#fff}
+.dbar .h{background:#1f7a55;color:#fff}
+.dc{font-size:14px!important;color:#7a4a58;margin:4px 0 0!important}
+.mrow{display:grid;grid-template-columns:2.6em minmax(0,1fr) 4.2em;align-items:center;gap:8px;margin:0 0 6px;font-size:14px}
+.mrow i{display:block;height:16px;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#b3203d,#e9567a)}
+.mrow em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.letter{margin:26px 0 0;padding:24px clamp(16px,4vw,32px);background:#fffaf4;border-radius:10px;box-shadow:0 1px 0 #0001,inset 0 0 0 1px #3a0d1f14;background-image:repeating-linear-gradient(#fffaf4 0 31px,#e7b9c455 31px 32px)}
+.letter p{font-size:18px!important;line-height:32px;margin:0 0 16px!important}
+.letter .sig{font:400 26px/1 "DM Serif Display",Georgia,serif;text-align:right;color:var(--red);margin:4px 0 0!important}
+.missing{padding:14px;border-radius:10px;background:#b3203d14;font-size:15px}
+@media(max-width:700px){.board{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:92px;gap:9px;padding:10px}.garland{height:70px}}
+@media(prefers-reduced-motion:reduce){.leaf{transition:none}.card{animation:none}.door.shake .leaf{animation:none}}
+</style>
+</head>
+<body>
+<div class="preview" id="preview" hidden>Modo vista previa: todas las casillas se pueden abrir y no se guarda nada. Sofía no verá esta barra.</div>
+<svg class="garland" id="garland" aria-hidden="true"></svg>
+<header>
+  <div>
+    <h1>Para Sofía</h1>
+    <p class="sub">Una casilla cada día hasta Nochebuena.</p>
+  </div>
+  <div class="today" id="today"></div>
+</header>
+<main>
+  <div class="board" id="board" role="list"></div>
+  <p class="note" id="note" aria-live="polite"></p>
+</main>
+<div class="veil" id="veil" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <p class="day" id="cday"></p>
+    <h2 id="ctitle"></h2>
+    <div id="cbody"></div>
+  </div>
+</div>
+<script>
+{
+/* ===== CONTENIDO: edita aquí cada día =====
+   tipo: "frase" | "chat" | "imagen" | "audio" | "video" | "enlace"
+   chat: lista de [quién, mensaje], con "H" = Héctor y "S" = Sofía
+   resumen: el día 24 (datos del chat + carta)
+   archivo: ruta dentro de la carpeta media/ (para imagen, audio, video)
+   url: para "enlace" (Spotify, YouTube, una canción...)
+   texto: frase principal o pie de foto */
+const AÑO = 2026;
+const DIAS = [
+  {d:1, tipo:"chat", titulo:"Para empezar", fecha:"29 ago 2026", chat:[["S","Y nos va super bien"],["S","Más quisieran muchos tener lo que yo tengo"],["S","Eres un novio muy detallista"],["S","Y no solo eso"],["S","Si no que tmb eres una persona que piensa mucho en los demás"]], texto:"Pues más quisiera yo. Empezamos."},
+  {d:2, tipo:"imagen", titulo:"De mis favoritas", archivo:"media/02.jpg", texto:"Tú, yo y un banco del parque."},
+  {d:3, tipo:"chat", titulo:"Momentos estelares", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]]},
+  {d:4, tipo:"chat", titulo:"Lo sigo pensando", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]]},
+  {d:5, tipo:"frase", titulo:"Palabras sabias", texto:"Hasta cuando te digo asqueroso va con cariño", autor:"Sofía", fecha:"30 jun 2026", pie:"Obviamente."},
+  {d:6, tipo:"imagen", titulo:"Tres poses, cero dignidad", archivo:"media/06.jpg"},
+  {d:7, tipo:"chat", titulo:"Una verdad incómoda", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], texto:"Mañana tengo algo que decir al respecto."},
+  {d:8, tipo:"audio", titulo:"Comunicado oficial", archivo:"media/08.mp3", texto:"Sobre lo de ayer."},
+  {d:9, tipo:"imagen", titulo:"Viendo el eclipse", archivo:"media/09.jpg", texto:"Con toda la seriedad que requería el momento."},
+  {d:10, tipo:"chat", titulo:"Pregunta trampa", fecha:"8 nov 2026", chat:[["S","Estas enamorado de mi"],["H","Bastante la vd"],["H","Estoy loquito por tus huesos"],["S","Como bastante"],["S","No estás completamente enamorado de mi"],["S","Solo una parte"]], texto:"Respuesta corregida: completamente."},
+  {d:11, tipo:"chat", titulo:"Amenaza seria", fecha:"27 jul 2026", chat:[["H","Lusiano q se a qué hora tiras la basura"],["H","Q no te encuentre yo"],["S","Voy a salir del contenedor y vamos a tener un problema"],["H","Lusiano q te hago un mataleon"]]},
+  {d:12, tipo:"frase", titulo:"Esto lo dijiste tú", texto:"Me ha dejado más enamorada si podía 😍😍", autor:"Sofía", fecha:"28 ago 2026"},
+  {d:13, tipo:"imagen", titulo:"Nuestra mejor cara", archivo:"media/13.jpg"},
+  {d:14, tipo:"chat", titulo:"Casi me sale", fecha:"12 sep 2026", chat:[["S","Que no soy mandona"],["H","Happy Life Happy wife"],["S","So tonto"],["H","No mierda al revés ajsjsja"]]},
+  {d:15, tipo:"chat", titulo:"A las dos de la mañana", fecha:"18 oct 2026", chat:[["S","Beibi"],["H","Yo si que te quiero beibi"],["H","Eres muy importante para mí 💓💓"],["S","Que bonito eres 💕💕💕"],["H","Y tú masss 🫶"]]},
+  {d:16, tipo:"audio", titulo:"Gracias", archivo:"media/16.mp3", texto:"Escúchalo con calma."},
+  {d:17, tipo:"imagen", titulo:"Verano", archivo:"media/17.jpg", texto:"Ya queda menos para el siguiente."},
+  {d:18, tipo:"chat", titulo:"Debate sin resolver", fecha:"20 nov 2026", chat:[["S","MUCHISIIIIIIIIISIIIIISIIIIIISIIIIMOOOOO MÁS"],["S","Que tu a mi"],["S","Eso está claro"],["H","Nouppo"],["H","Yo te quiero infinito más que tú me quieres a miii"],["S","No te pases"]], texto:"Sigo ganando yo."},
+  {d:19, tipo:"imagen", titulo:"Tú con el móvil, yo contigo", archivo:"media/19.jpg"},
+  {d:20, tipo:"chat", titulo:"Mi cumple, versión Sofía", fecha:"20 jul 2026, 2:48 de la mañana", chat:[["S","ES TU CUMPLE"],["S","COMO NO ME DICES NADA"],["S","FELIZ CUMPLEEE GUAPO MIOO"],["S","Eres el mejor novio"],["S","Lof yu 💞"]]},
+  {d:21, tipo:"imagen", titulo:"Foto robada", archivo:"media/21.jpg", texto:"No tengo nada que decir en mi defensa."},
+  {d:22, tipo:"chat", titulo:"Esa noche", fecha:"3 oct 2026", chat:[["H","Eres lo mejor q me ha pasado en mi vida… desde que te conocí y empezamos a hablar me llenaste de una forma que no puedo describir, pq por primera vez en mucho tiempo he sido bastante feliz, y gracias a ti me estoy esforzando todos los días para ser mejor persona"],["S","Yo sí que te quiero tonto 💓💓💓"],["S","No me hagas llorar"],["S","Otra vez"],["H","Pues lloras conmigo jajssjaj"],["S","Si esq eres lo más bonito que hay"],["S","Todo corazón"],["S","To de Dios menos los zapatos"]]},
+  {d:23, tipo:"chat", titulo:"Lo que te escribí de madrugada", fecha:"28 nov 2026", chat:[["H","No me puedo dormir por la cacho siesta de 2h q me he echado"],["H","Sabiendo q estás dormida aprovecho para decirte"],["H","Lo mucho q te quiero y lo importante q eres para mí 🫶🫶🫶"],["H","Y me voy a esforzar siempre lo máximo posible para que estés lo más cómoda y feliz posible 🫶"],["S","Oooooooo"],["S","Q bonito eres"]], texto:"Mañana, la última."},
+  {d:24, tipo:"resumen", titulo:"Nuestro año en WhatsApp", texto:"Lo he contado todo, desde que empezamos a hablar en serio en febrero hasta el 29 de noviembre.",
+    grandes:[["81.246","mensajes"],["323","días hablando"],["4.375","veces riéndonos"],["3.103","mensajes entre las 2 y las 6 de la mañana"],["882","veces 🫶"],["722","mensajes el 21 de septiembre, nuestro récord"]],
+    duelos:[["Quién escribe más",["Sofía",41082],["Héctor",40164],"Ganas tú, por 918."],["Te quieros",["Héctor",281],["Sofía",114],"Gano yo. Ya te lo dije."],["Buenas noches",["Sofía",204],["Héctor",163],"Tú te despides más, yo me duermo antes."],["Fotos, audios y stickers",["Héctor",6624],["Sofía",6229],"Casi empate."]],
+    meses:[["Feb",7909],["Mar",6163],["Abr",5668],["May",5280],["Jun",5733],["Jul",8254],["Ago",9387],["Sep",11080],["Oct",11346],["Nov",9623]],
+    carta:["Perikita:","Veinticuatro casillas y todavía me quedan cosas por decirte, así que la última te la dejo por escrito.","Este año has sido lo mejor que me ha pasado. Contigo hasta lo más tonto se convierte en mi plan favorito: un Minecraft a las tantas, una llamada mientras friegas los platos, ir al gym aunque me ganes en todo, quedarnos en casa con la manta.","Sé que tengo mis cosas. Gracias por quedarte, por reírte conmigo (y de mí), y por hacer que quiera ser mejor cada día.","El año que viene quiero más de todo esto: más tonterías, más fotos que salen mal y esa semana tú y yo en la playa.","Feliz Nochebuena. Te quiero muchomuchomuchomucho, y más que tú a mí, eso está claro."],
+    firma:"Héctor"}
+];
+const NOMBRE = {H:"Héctor", S:"Sofía"};
+/* ===== fin del contenido ===== */
+
+const ORDEN = [7,15,1,22,10,18,3,24,12,5,20,9,14,2,17,11,23,6,19,4,13,21,8,16];
+const GRANDES = {24:"w2 h2",1:"w2",12:"h2",22:"w2"};
+const ICON = {
+  frase:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6h2c.7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  imagen:'<svg viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zm1 12h14l-4.5-6-3.5 4.5-2.5-3z"/></svg>',
+  audio:'<svg viewBox="0 0 24 24"><path d="M9 4v11.3A3.5 3.5 0 1011 18V8h8V4z"/></svg>',
+  video:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  chat:'<svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v10a1 1 0 01-1 1H10l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>',
+  resumen:'<svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zm0 0l9 7 9-7M5 4h14v3H5z"/></svg>',
+  enlace:'<svg viewBox="0 0 24 24"><path d="M9 4v11.3A3.5 3.5 0 1011 18V8h8V4z"/></svg>'
+};
+const ETIQ = {resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"};
+
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const preview = location.hash === "#preview";
+document.getElementById("preview").hidden = !preview;
+
+let abiertos = new Set();
+try{ abiertos = new Set(JSON.parse(localStorage.getItem("adviento-abiertos")||"[]")); }catch(e){}
+const guardar = () => { if(preview) return; try{ localStorage.setItem("adviento-abiertos", JSON.stringify([...abiertos])); }catch(e){} };
+
+const hoy = new Date();
+const desbloq = d => preview || hoy >= new Date(AÑO,11,d);
+const diaHoy = (hoy.getFullYear()===AÑO && hoy.getMonth()===11 && hoy.getDate()<=24) ? hoy.getDate() : 0;
+
+const tEl = document.getElementById("today");
+if(diaHoy) tEl.textContent = "Hoy toca la casilla " + diaHoy;
+else if(hoy < new Date(AÑO,11,1)){
+  const n = Math.ceil((new Date(AÑO,11,1) - hoy)/864e5);
+  tEl.textContent = n===1 ? "Empieza mañana" : "Empieza en " + n + " días";
+} else tEl.textContent = "Todas las casillas abiertas";
+
+const byDay = Object.fromEntries(DIAS.map(x=>[x.d,x]));
+const board = document.getElementById("board");
+board.innerHTML = ORDEN.map(d=>{
+  const x = byDay[d] || {tipo:"frase"};
+  const cls = ["door", GRANDES[d]||"", abiertos.has(d)&&!preview?"open":"", desbloq(d)?"":"locked", d===diaHoy?"now":""].join(" ");
+  return `<button class="${cls}" data-d="${d}" role="listitem" aria-label="Día ${d}${desbloq(d)?"":", aún cerrado"}">
+    <span class="in">${ICON[x.tipo]||ICON.frase}<b>${ETIQ[x.tipo]||""}</b></span>
+    <span class="leaf"><span class="num">${d}</span></span>
+  </button>`;
+}).join("");
+
+/* little snow dots printed on each leaf */
+let seed = 7;
+const rnd = () => (seed = seed*16807 % 2147483647) / 2147483647;
+board.querySelectorAll(".leaf").forEach(l=>{
+  let c = ""; for(let i=0;i<9;i++) c += `<circle cx="${(rnd()*100).toFixed(1)}" cy="${(rnd()*100).toFixed(1)}" r="${(0.8+rnd()*1.6).toFixed(1)}" fill="#fff"/>`;
+  l.insertAdjacentHTML("afterbegin", `<svg class="dots" viewBox="0 0 100 100" preserveAspectRatio="none">${c}</svg>`);
+});
+
+const note = document.getElementById("note");
+const veil = document.getElementById("veil");
+const cbody = document.getElementById("cbody");
+let ultimo = null;
+
+function mostrar(d){
+  const x = byDay[d]; if(!x) return;
+  document.getElementById("cday").textContent = d + " de diciembre";
+  document.getElementById("ctitle").textContent = x.titulo || "";
+  const falta = `<p class="missing">Aquí irá el archivo <b>${esc(x.archivo)}</b>.</p>`;
+  let h = "";
+  if(x.tipo==="imagen") h = `<img src="${esc(x.archivo)}" alt="${esc(x.texto||x.titulo)}">`;
+  else if(x.tipo==="audio") h = `<audio controls preload="metadata" src="${esc(x.archivo)}"></audio>`;
+  else if(x.tipo==="video") h = `<video controls playsinline preload="metadata" src="${esc(x.archivo)}"></video>`;
+  if(x.tipo==="chat") h += `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>` + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
+  if(x.tipo==="resumen"){
+    const fmt = n => n.toLocaleString("es-ES");
+    const max = Math.max(...x.meses.map(m=>m[1]));
+    h += `<p>${esc(x.texto)}</p>
+    <div class="big">${x.grandes.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+    <h3>Cara a cara</h3>
+    <div class="duel">${x.duelos.map(([t,a1,b1,c])=>{const tot=a1[1]+b1[1];return `<div class="drow"><p class="dt">${esc(t)}</p>
+      <div class="dbar"><span class="${a1[0]==="Sofía"?"s":"h"}" style="width:${(a1[1]/tot*100).toFixed(1)}%">${esc(a1[0])} ${fmt(a1[1])}</span><span class="${b1[0]==="Sofía"?"s":"h"}">${esc(b1[0])} ${fmt(b1[1])}</span></div>
+      <p class="dc">${esc(c)}</p></div>`}).join("")}</div>
+    <h3>Cuánto hablamos cada mes</h3>
+    <div class="months">${x.meses.map(([m,n])=>`<div class="mrow"><span>${esc(m)}</span><i style="width:${(n/max*100).toFixed(1)}%"></i><em>${fmt(n)}</em></div>`).join("")}</div>
+    <p class="src">Noviembre, hasta el día 29.</p>
+    <div class="letter">${x.carta.map(t=>`<p>${esc(t)}</p>`).join("")}<p class="sig">${esc(x.firma)}</p></div>`;
+  }
+  if(x.tipo==="frase") h += `<p class="quote">“${esc(x.texto)}”</p>` + (x.autor?`<p class="src">${esc(x.autor)}${x.fecha?", "+esc(x.fecha):""}</p>`:"") + (x.pie?`<p>${esc(x.pie)}</p>`:"");
+  else if(x.texto) h += `<p>${esc(x.texto)}</p>`;
+  if(x.tipo==="enlace") h += `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">Abrir</a>`;
+  cbody.innerHTML = h;
+  const m = cbody.querySelector("img,audio,video");
+  if(m) m.addEventListener("error",()=>{ m.outerHTML = falta; },{once:true});
+  document.querySelector(".card").classList.toggle("wide", x.tipo==="resumen");
+  veil.hidden = false;
+  document.getElementById("close").focus();
+}
+function cerrar(){
+  veil.hidden = true;
+  cbody.querySelectorAll("audio,video").forEach(m=>m.pause());
+  cbody.innerHTML = "";
+  if(ultimo) ultimo.focus();
+}
+
+board.addEventListener("click", e=>{
+  const b = e.target.closest(".door"); if(!b) return;
+  const d = +b.dataset.d; ultimo = b;
+  if(!desbloq(d)){
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    const n = Math.ceil((new Date(AÑO,11,d) - hoy)/864e5);
+    note.textContent = `La casilla ${d} todavía no. ${n===1?"Mañana":"Faltan "+n+" días"}.`;
+    return;
+  }
+  note.textContent = "";
+  if(!b.classList.contains("open")){
+    b.classList.add("open"); abiertos.add(d); guardar();
+    setTimeout(()=>mostrar(d), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550);
+  } else mostrar(d);
+});
+document.getElementById("close").addEventListener("click", cerrar);
+veil.addEventListener("click", e=>{ if(e.target===veil) cerrar(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !veil.hidden) cerrar(); });
+window.addEventListener("hashchange", ()=>location.reload());
+
+/* garland of hanging ornaments */
+const g = document.getElementById("garland");
+const nameG = () => {
+  const W = g.clientWidth, H = g.clientHeight; if(!W) return;
+  const n = Math.max(6, Math.round(W/70));
+  const cols = ["#e9b45a","#f7dfe3","#b3203d","#e7b9c4"];
+  let s = `<path d="M0 10 Q ${W/2} ${H*0.55} ${W} 10" fill="none" stroke="#e7b9c455" stroke-width="1.5"/>`;
+  seed = 11;
+  for(let i=0;i<n;i++){
+    const x = (i+0.5)*W/n, t = x/W, yc = 10 + 2*t*(1-t)*(H*0.55-10);
+    const len = 10 + rnd()*(H*0.35), r = 6 + rnd()*6, c = cols[i%4], y = yc+len;
+    s += `<line x1="${x}" y1="${yc}" x2="${x}" y2="${y}" stroke="#e7b9c466"/>`;
+    if(i%3===1) s += `<path d="M${x} ${y} l${r*.35} ${r*.75} ${r*.8} ${r*.1} -${r*.6} ${r*.55} ${r*.2} ${r*.85} -${r*.75} -${r*.45} -${r*.75} ${r*.45} ${r*.2} -${r*.85} -${r*.6} -${r*.55} ${r*.8} -${r*.1}z" fill="${c}"/>`;
+    else s += `<circle cx="${x}" cy="${y+r}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y+r*.65}" r="${r*.28}" fill="#fff" opacity=".55"/><rect x="${x-2.5}" y="${y-2}" width="5" height="4" fill="#e9b45a"/>`;
+  }
+  g.innerHTML = s;
+};
+const roG = new ResizeObserver(nameG); roG.observe(g);
+}
+</script>
+</body>
+</html>
