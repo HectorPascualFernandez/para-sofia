@@ -153,6 +153,13 @@ main{max-width:1160px;padding-bottom:72px}
 .dbar{min-height:36px}
 .dbar span{padding:9px 10px}
 .letter{border-radius:14px;padding-top:28px;padding-bottom:28px}
+.card img.hero{width:100%;max-height:min(46svh,420px);object-fit:cover;object-position:50% 40%;border-radius:14px;margin:4px 0 20px}
+.card .lead{font-size:18px;line-height:1.6;margin:0 0 12px}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:20px 0 24px}
+.legend div{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:14px 8px 12px;border-radius:14px;background:linear-gradient(145deg,#4a2030,#30131f);color:#f6e6e2;font-size:14px;font-weight:700;line-height:1.25}
+.legend svg{width:28px;height:28px;fill:var(--gold)}
+.card .pre{font-weight:800;margin:0 0 10px}
+@media(max-width:560px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.card .lead{font-size:16px}}
 @media(max-width:900px){
   header,main{padding-left:22px;padding-right:22px}
   .board{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(106px,16vw,138px)}
@@ -252,7 +259,7 @@ const TEXTOS = {
   meses: "Lo q hemos hablado cada mes",
   noviembre: "Noviembre solo hasta el día 29",
   abrir: "Abrir",
-  etiquetas: {resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
+  etiquetas: {intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
 };
 const AÑO = 2026;
 const DIAS = [
@@ -263,12 +270,17 @@ const DIAS = [
   // Tipos: "frase" | "chat" | "imagen" | "audio" | "video" | "enlace" | "resumen".
   // En chat: [quién, mensaje], con "H" = Héctor y "S" = Sofía.
   // El día 24 también usa grandes, duelos, meses, carta y firma.
-  // DÍA 01 — Para empezar
-  {d:1, tipo:"chat", titulo:"Lo primero q quería q vieras", fecha:"29 ago 2026", chat:[["S","Y nos va super bien"],["S","Más quisieran muchos tener lo que yo tengo"],["S","Eres un novio muy detallista"],["S","Y no solo eso"],["S","Si no que tmb eres una persona que piensa mucho en los demás"]], texto:"Y yo pienso lo mismo de ti nenaa 🫶"},
+  // DÍA 01 — Presentación (tipo "intro": foto, parrafos, leyenda, chat)
+  {d:1, tipo:"intro", titulo:"Holaa nenaa 💞", archivo:"media/01.jpg",
+    parrafos:["Esto es un calendario de adviento q te he hecho yo, pa q este diciembre tengas algo mío cada día hasta Nochebuena 🫶","Cada día se abre una casilla nueva. Hay fotos nuestras, cosas q nos hemos dicho por WhatsApp, algún audio mío y la del 24 es especial.","Y no intentes abrir las q no tocan q no se puede jajsjaj 👻"],
+    leyenda:[["imagen","Fotos nuestras"],["chat","Cosas q nos hemos dicho"],["audio","Audios míos"],["resumen","La del 24"]],
+    antesChat:"Y pa empezar, esto q me dijiste tú:",
+    fecha:"29 ago 2026", chat:[["S","Y nos va super bien"],["S","Más quisieran muchos tener lo que yo tengo"],["S","Eres un novio muy detallista"],["S","Y no solo eso"],["S","Si no que tmb eres una persona que piensa mucho en los demás"]],
+    texto:"Y yo pienso lo mismo de ti 🫶 Nos vemos mañana en la 2"},
   // DÍA 02 — De mis favoritas
-  {d:2, tipo:"imagen", titulo:"De mis favoritas", archivo:"media/02.jpg", texto:"Tú, yo en el cuple de tu hermano, de las pocas fotos buenas que tnemos ajasjajsa 💞💞💞"},
+  {d:2, tipo:"imagen", titulo:"Top fotos que tenemos", archivo:"media/02.jpg", texto:"Tú, yo en el cuple de tu hermano, de las pocas fotos buenas que tnemos ajasjajsa 💞💞💞"},
   // DÍA 03 — Momentos estelares
-  {d:3, tipo:"chat", titulo:"Te acuerdas de esto??", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj"},
+  {d:3, tipo:"chat", titulo:"uno de mis mejores momentos", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj"},
   // DÍA 04 — Lo sigo pensando
   {d:4, tipo:"chat", titulo:"Esto es verdad", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞"},
   // DÍA 05 — Palabras sabias
@@ -329,6 +341,7 @@ const ICON = {
   video:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>',
   chat:'<svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v10a1 1 0 01-1 1H10l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>',
   resumen:'<svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zm0 0l9 7 9-7M5 4h14v3H5z"/></svg>',
+  intro:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>',
   enlace:'<svg viewBox="0 0 24 24"><path d="M9 4v11.3A3.5 3.5 0 1011 18V8h8V4z"/></svg>'
 };
 const ETIQ = TEXTOS.etiquetas;
@@ -388,7 +401,15 @@ function mostrar(d){
   document.getElementById("ctitle").textContent = x.titulo || "";
   const falta = `<p class="missing">Aquí irá el archivo <b>${esc(x.archivo)}</b>.</p>`;
   let h = "";
-  if(x.tipo==="imagen") h = `<img src="${esc(x.archivo)}" alt="${esc(x.texto||x.titulo)}">`;
+  if(x.tipo==="intro"){
+    h = `<img class="hero" src="${esc(x.archivo)}" alt="">`
+      + x.parrafos.map(t=>`<p class="lead">${esc(t)}</p>`).join("")
+      + `<div class="legend">${x.leyenda.map(([k,t])=>`<div>${ICON[k]||""}<span>${esc(t)}</span></div>`).join("")}</div>`
+      + `<p class="pre">${esc(x.antesChat)}</p>`
+      + `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>`
+      + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
+  }
+  else if(x.tipo==="imagen") h = `<img src="${esc(x.archivo)}" alt="${esc(x.texto||x.titulo)}">`;
   else if(x.tipo==="audio") h = `<audio controls preload="metadata" src="${esc(x.archivo)}"></audio>`;
   else if(x.tipo==="video") h = `<video controls playsinline preload="metadata" src="${esc(x.archivo)}"></video>`;
   if(x.tipo==="chat") h += `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>` + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
@@ -410,9 +431,10 @@ function mostrar(d){
   else if(x.texto) h += `<p>${esc(x.texto)}</p>`;
   if(x.tipo==="enlace") h += `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(TEXTOS.abrir)}</a>`;
   cbody.innerHTML = h;
-  const m = cbody.querySelector("img,audio,video");
+  const m = cbody.querySelector("img:not(.hero),audio,video");
+  const hero = cbody.querySelector(".hero"); if(hero) hero.addEventListener("error",()=>hero.remove(),{once:true});
   if(m) m.addEventListener("error",()=>{ m.outerHTML = falta; },{once:true});
-  document.querySelector(".card").classList.toggle("wide", x.tipo==="resumen");
+  document.querySelector(".card").classList.toggle("wide", x.tipo==="resumen"||x.tipo==="intro");
   veil.hidden = false;
   document.getElementById("close").focus();
 }
