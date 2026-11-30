@@ -160,6 +160,11 @@ main{max-width:1160px;padding-bottom:72px}
 .legend svg{width:28px;height:28px;fill:var(--gold)}
 .card .pre{font-weight:800;margin:0 0 10px}
 @media(max-width:560px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.card .lead{font-size:16px}}
+.card.small{width:min(420px,100%);text-align:center}
+.lock{display:grid;place-items:center;width:76px;height:76px;margin:4px auto 16px;border-radius:50%;background:linear-gradient(145deg,#4a2030,#30131f)}
+.lock svg{width:36px;height:36px;fill:var(--gold)}
+.card button.ok{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;margin-top:8px;border:0;border-radius:99px;background:var(--red);color:#fff;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 5px 14px #a8324b33}
+.card button.ok:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(max-width:900px){
   header,main{padding-left:22px;padding-right:22px}
   .board{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(106px,16vw,138px)}
@@ -259,6 +264,10 @@ const TEXTOS = {
   meses: "Lo q hemos hablado cada mes",
   noviembre: "Noviembre solo hasta el día 29",
   abrir: "Abrir",
+  // Pop up cuando intenta abrir una casilla q no toca
+  bloqueoTitulo: "Todavía no 😔",
+  bloqueoTexto: "La {dia} no se puede abrir hasta el {dia} de diciembre. {espera} jajsjaj 👻",
+  bloqueoBoton: "Vale, me espero",
   etiquetas: {intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
 };
 const AÑO = 2026;
@@ -276,7 +285,7 @@ const DIAS = [
     leyenda:[["imagen","Fotos nuestras"],["chat","Cosas q nos hemos dicho"],["audio","Audios míos"],["resumen","La del 24"]],
     antesChat:"Y pa empezar, esto q me dijiste tú:",
     fecha:"29 ago 2026", chat:[["S","Y nos va super bien"],["S","Más quisieran muchos tener lo que yo tengo"],["S","Eres un novio muy detallista"],["S","Y no solo eso"],["S","Si no que tmb eres una persona que piensa mucho en los demás"]],
-    texto:"Y yo pienso lo mismo de ti 🫶 Nos vemos mañana en la 2, PD: Vaya cara de papa tengo en esta foto jajssja"},
+    texto:"Y yo pienso lo mismo de ti 🫶 Nos vemos mañana en la 2"},
   // DÍA 02 — De mis favoritas
   {d:2, tipo:"imagen", titulo:"Top fotos que tenemos", archivo:"media/02.jpg", texto:"Tú, yo en el cuple de tu hermano, de las pocas fotos buenas que tnemos ajasjajsa 💞💞💞"},
   // DÍA 03 — Momentos estelares
@@ -438,7 +447,20 @@ function mostrar(d){
   veil.hidden = false;
   document.getElementById("close").focus();
 }
+function bloqueo(d, espera){
+  document.getElementById("cday").textContent = TEXTOS.dia.replace("{dia}", d);
+  document.getElementById("ctitle").textContent = TEXTOS.bloqueoTitulo;
+  cbody.innerHTML = `<div class="lock"><svg viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0110 0v3h1.5A1.5 1.5 0 0120 11.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 20.5v-9A1.5 1.5 0 015.5 10zm2 0h6V7a3 3 0 00-6 0zm3 4a1.6 1.6 0 00-.8 3v2h1.6v-2a1.6 1.6 0 00-.8-3z"/></svg></div>
+    <p class="lead">${esc(TEXTOS.bloqueoTexto.replaceAll("{dia}", d).replace("{espera}", espera))}</p>
+    <button class="btn ok" id="okLock">${esc(TEXTOS.bloqueoBoton)}</button>`;
+  const card = document.querySelector(".card");
+  card.classList.remove("wide"); card.classList.add("small");
+  veil.hidden = false;
+  document.getElementById("okLock").addEventListener("click", cerrar);
+  document.getElementById("okLock").focus();
+}
 function cerrar(){
+  document.querySelector(".card").classList.remove("small");
   veil.hidden = true;
   cbody.querySelectorAll("audio,video").forEach(m=>m.pause());
   cbody.innerHTML = "";
@@ -452,7 +474,8 @@ board.addEventListener("click", e=>{
     b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
     const n = Math.ceil((new Date(AÑO,11,d) - hoy)/864e5);
     const espera = n===1 ? TEXTOS.manana : TEXTOS.faltan.replace("{dias}", n);
-    note.textContent = TEXTOS.casillaCerrada.replace("{dia}", d).replace("{espera}", espera);
+    note.textContent = "";
+    setTimeout(()=>bloqueo(d, espera), 380);
     return;
   }
   note.textContent = "";
