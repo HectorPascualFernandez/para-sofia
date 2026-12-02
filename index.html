@@ -314,7 +314,8 @@ const TEXTOS = {
   rascaAqui: "Rasca aquí 👆",
   quienBien: "Bieeen 🫶",
   quienMal: "Nop jajsjaj",
-  quienLoDijo: "Lo dijo {quien} el {fecha}",
+  quienLoDijoH: "Lo dije yo el {fecha}",
+  quienLoDijoS: "Lo dijiste tú el {fecha}",
   datoTitulo: "Dato del chat",
   etiquetas: {cita:"Hoy toca plan",intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
 };
@@ -329,7 +330,7 @@ const DIAS = [
   // El día 24 también usa grandes, duelos, meses, carta y firma.
   // EXTRAS (desde el día 3): quien:["frase","H" o "S","fecha"] = juego ¿Quién dijo esto?
   //   audioExtra:"media/NN.mp3" + antesAudio:"..." = audio extra (arriba; con audioAbajo:true va al final).
-//   juego:{...} = minijuego del día. Tipos: "quien" (frase, quien H/S, fecha), "completa" (frase con ___, opciones, ok = posición de la buena empezando en 0, fuente),
+//   juego:{...} = minijuego del día. Tipos: "quien" (frase, quien H/S, fecha; usa "novio/a" para q no se note quién fue), "completa" (frase con ___, opciones, ok = posición de la buena empezando en 0, fuente),
 //     "vf" (frase, verdad true/false, fuente), "opciones" (pregunta, opciones, ok, fuente), "memory" (fotos: 4 fotos), "rasca" (foto o texto, fuente)
 //   dato:"..." = dato del chat. Foto extra: sube media/extra-05.jpg (con el número del día)
   //   y sale sola; si no está subida, no sale nada. fotoExtraTexto:"..." pone un pie debajo.
@@ -343,8 +344,8 @@ const DIAS = [
   // DÍA 02 — De mis favoritas
   {d:2, tipo:"imagen", titulo:"Top fotos que tenemos", archivo:"media/02.jpg", texto:"Tú y yo en el cumple de tu hermano, de las pocas fotos buenas que tenemos ajasjajsa 💞💞💞"},
   // DÍA 03 — Momentos estelares
-  {d:3, tipo:"chat", titulo:"Mostrando superioridad a mi cuñado", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj y lo peor es q me paso 2 veces jajsjja", fotoExtraTexto:"Tú cuando hay comida jajsjaj",
-    juego:{tipo: "quien", frase: "una buena novia me hubiese dado fideua", quien: "H", fecha: "18 ago 2026"}, dato:"Desde el 1 de febrero no ha pasado ni un día sin q nos escribamos. 302 días seguidos (contados hasta el 29 de noviembre)"},
+  {d:3, tipo:"chat", titulo:"Mostrando superioridad a mi cuñado", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj y lo peor es q me paso 2 veces jajsjja", fotoExtraTexto:"Me encanta la cara de felicidad q ones cuando vamos a comer 🫶🫶",
+    juego:{tipo: "quien", frase: "Un buen novio/a me hubiese dado fideua", quien: "H", fecha: "18 ago 2026"}, dato:"Desde el 1 de febrero no ha pasado ni un día sin q nos escribamos. 302 días seguidos (contados hasta el 29 de noviembre)"},
   // DÍA 04 — Examen (audio de suerte arriba + chat)
   {d:4, tipo:"chat", titulo:"Mucha suerte hoy perikita", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞",
     // Audio extra arriba del todo (suerte en el examen). Si el archivo no está subido, simplemente no sale
@@ -361,7 +362,7 @@ const DIAS = [
     chat:[["H","Te propongo un plan"],["H","El 11 de diciembre"],["H","Cuando sea nuestro aniversario"],["H","Cita ultra romántica"],["H","Yo lo preparo todo"],["H","Tú solo"],["H","Estate preparada"],["S","Qué has pensado?"],["H","Pero quiero que sea sorpresa"]],
     detalles:[["Cuándo","Hoy, lunes 7"],["Qué","Cita ultra romántica"],["Por qué","Nuestros 8 meses"],["Tú solo","Estate preparada"]],
     texto:"Lo celebramos hoy aunque sea el 11 jajsjaj. Q ganas de verte nenaa 🫶",
-    juego:{tipo: "quien", frase: "Me duele en rl corazon. Que mi novio me oculte cosas", quien: "S", fecha: "25 nov 2026, cuando no te quería contar el plan"}, dato:"La primera vez q te llamé nena por aquí fue el 13 de febrero, con un \"Gus morninn nena\""},
+    juego:{tipo: "quien", frase: "Me duele en el corazón que mi novio/a me oculte cosas", quien: "S", fecha: "25 nov 2026"}, dato:"La primera vez q te llamé nena por aquí fue el 13 de febrero, con un \"Gus morninn nena\""},
   // DÍA 08 — Los retos + mi respuesta (chat y audio en la misma casilla)
   {d:8, tipo:"audio", titulo:"Esto me dolió", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], antesAudio:"Mi respuesta:", archivo:"media/08.mp3", texto:"Escúchalo entero eh",
     juego:{tipo: "opciones", pregunta: "¿Cuál es el emoji q más usamos los 2?", opciones: ["💞", "🫶", "😂"], ok: 1, fuente: "🫶 882 veces entre los 2"}, dato:"Tú has dicho \"illo\" 401 veces. Yo 164"},
@@ -376,7 +377,7 @@ const DIAS = [
     chat:[["H","Q estaba un poquillo nervioso jasjsjjsja"],["S","Pobresillo"],["S","Que no muerdo"],["S","No estarás hoy más nervioso?? Xdd"],["H","No me alteres mas"],["H","Hay q ser positivo"],["S","Me ha gustado mucho lo que tenías preparado hoy"],["S","Gracias guapo 💗💗"],["S","Las he puesto para que se sequen entre libros con peso"]],
     audioExtra:"media/11.mp3", antesAudio:"Un audio pa ti por los 8 meses 💞",
     texto:"Hoy hace 8 meses de esto. Ese día estaba nerviosísimo y mira ahora jajsjaj. Gracias por estos 8 meses nenaa, son los mejores q he tenido. Te quiero muchísimo 💞💞💞",
-    juego:{tipo: "quien", frase: "Te oferto ser la mejor novia", quien: "S", fecha: "29 jul 2026"}, dato:"El primer \"lov yu\" q te mandé fue esa misma noche, a las 2:49 de la mañana"},
+    juego:{tipo: "quien", frase: "Te oferto ser el mejor novio/a", quien: "S", fecha: "29 jul 2026"}, dato:"El primer \"lov yu\" q te mandé fue esa misma noche, a las 2:49 de la mañana"},
   // DÍA 12 — Esto lo dijiste tú
   {d:12, tipo:"frase", titulo:"Esto me lo dijiste tú", texto:"Me ha dejado más enamorada si podía 😍😍", autor:"Sofía", fecha:"28 ago 2026", pie:"Q bonito 💞",
     juego:{tipo: "vf", frase: "El mes q más hablamos fue agosto", verdad: false, fuente: "Fue octubre: 11.346 mensajes"}, dato:"Te he deseado suerte 121 veces por aquí (y las q quedan)"},
@@ -388,7 +389,7 @@ const DIAS = [
     juego:{tipo: "opciones", pregunta: "¿Cuántas veces nos hemos pedido perdón por aquí?", opciones: ["44", "144", "344"], ok: 1, fuente: "144: yo 79 y tú 65"}, dato:"La primera vez q te dije te amo por aquí fue el 31 de julio"},
   // DÍA 15 — A las dos de la mañana
   {d:15, tipo:"chat", titulo:"Eres muy importante para mí", fecha:"18 oct 2026", chat:[["S","Beibi"],["H","Yo si que te quiero beibi"],["H","Eres muy importante para mí 💓💓"],["S","Que bonito eres 💕💕💕"],["H","Y tú masss 🫶"]], texto:"Y lo sigues siendo 💓",
-    juego:{tipo: "quien", frase: "Huelga de hambre por no desayunar con mi novia", quien: "H", fecha: "29 oct 2026"}, dato:"Has dicho muak 20 veces y yo 6. Me debes besos jajsjaj"},
+    juego:{tipo: "quien", frase: "Huelga de hambre por no desayunar con mi novio/a", quien: "H", fecha: "29 oct 2026"}, dato:"Has dicho muak 20 veces y yo 6. Me debes besos jajsjaj"},
   // DÍA 16 — Gracias
   {d:16, tipo:"audio", titulo:"Un audio pa ti", archivo:"media/16.mp3", texto:"Escúchalo con calma nenaa 💞",
     juego:{tipo: "vf", frase: "Yo te he dado más buenos días q tú a mí", verdad: true, fuente: "Yo 107, tú 66 jajsjaj"}, dato:"Hemos dicho \"pierna\" 96 veces. Ya sabemos qué día del gym no nos gusta jajsjaj"},
@@ -424,7 +425,7 @@ const DIAS = [
     audioExtra:"media/24.mp3", antesAudio:"Y pa terminar, un audio mío 🫶", audioAbajo:true,
     juego:{tipo: "quien", frase: "Pq yo te quiero con todas mis células del cuerpo", quien: "H", fecha: "20 nov 2026"}}
 ];
-const NOMBRE = {H:"Héctor", S:"Sofía"};
+const NOMBRE = {H:"Yo", S:"Tú"};
 /* ================= FIN DEL BLOQUE PERSONALIZABLE ================= */
 
 const ORDEN = [7,15,1,22,10,18,3,24,12,5,20,9,14,2,17,11,23,6,19,4,13,21,8,16];
@@ -570,7 +571,7 @@ function juegoInit(q, j){
   if(j.tipo==="quien"){
     q.addEventListener("click", e=>{ const b=e.target.closest(".qbtn"); if(!b||q.classList.contains("done")) return; q.classList.add("done");
       q.querySelectorAll(".qbtn").forEach(x=>x.classList.add(x.dataset.w===j.quien?"right":"wrong"));
-      fin(b.dataset.w===j.quien, TEXTOS.quienLoDijo.replace("{quien}",NOMBRE[j.quien]).replace("{fecha}",j.fecha)); });
+      fin(b.dataset.w===j.quien, (j.quien==="H"?TEXTOS.quienLoDijoH:TEXTOS.quienLoDijoS).replace("{fecha}",j.fecha)); });
   }
   if(j.tipo==="completa"||j.tipo==="opciones"||j.tipo==="vf"){
     const good = j.tipo==="vf" ? (j.verdad?0:1) : j.ok;
