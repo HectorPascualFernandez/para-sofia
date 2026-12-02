@@ -166,6 +166,36 @@ main{max-width:1160px;padding-bottom:72px}
 .card button.ok{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;margin-top:8px;border:0;border-radius:99px;background:var(--red);color:#fff;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 5px 14px #a8324b33}
 .card button.ok:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .extra{margin:0 0 18px;padding:14px 16px 4px;border-radius:14px;background:#fff8f1;border:1px solid #e9bd7066}
+.fx{margin:18px 0 0}
+.fx img{display:block;width:100%;max-height:min(58svh,560px);object-fit:contain;border-radius:14px;background:#351521;margin:0}
+.fx figcaption{font-size:15px;color:#7a4a58;margin-top:6px}
+.dato{margin:18px 0 0;padding:14px 16px;border-radius:14px;background:linear-gradient(145deg,#4a2030,#30131f);color:#f6e6e2}
+.dato span,.quiz>span{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.card .dato p{margin:0;font-size:16px;line-height:1.45}
+.quiz{margin:16px 0 0;padding:16px;border-radius:14px;background:#fff8f1;border:1px solid #e9bd7066;text-align:center}
+.quiz>span{color:var(--red)}
+.card .qq{font:400 22px/1.3 "DM Serif Display",Georgia,serif;margin:6px 0 14px;text-wrap:balance}
+.qb{display:flex;gap:10px;justify-content:center}
+.qbtn{flex:1;max-width:170px;min-height:46px;border-radius:99px;border:2px solid #a8324b55;background:#fff;color:#3a0d1f;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.qbtn[data-w="H"]{border-color:#e3c26e}.qbtn[data-w="S"]{border-color:#eaa4b7}
+.qbtn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.qbtn.right[data-w="H"]{background:#f6dfa6}.qbtn.right[data-w="S"]{background:#f8cbd7}
+.qbtn.wrong{opacity:.4}
+.card .qr{margin:12px 0 0;font-weight:800;font-size:15px}
+.qb{flex-wrap:wrap}
+.qq .hole{font-style:normal;color:var(--red);border-bottom:2px solid var(--red)}
+.qbtn.right{background:#f6dfa6;border-color:#e3c26e}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.mc{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;cursor:pointer;background:linear-gradient(145deg,#4a2030,#30131f);overflow:hidden}
+.mc::after{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:400 30px "DM Serif Display",Georgia,serif;color:var(--gold);transition:opacity .25s}
+.mc img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;border-radius:0;max-height:none;margin:0}
+.mc.up img{opacity:1}.mc.up::after{opacity:0}
+.mc.got{box-shadow:0 0 0 3px var(--gold)}
+.scr{position:relative;margin-top:8px;border-radius:12px;overflow:hidden;min-height:150px;background:#fff;display:grid;place-items:center;touch-action:none}
+.scr img{display:block;width:100%;max-height:420px;object-fit:cover;margin:0;border-radius:0}
+.scr .qq.big{width:100%;padding:28px 16px;margin:0;font-size:26px}
+.scr canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .5s}
+.scr canvas.gone{opacity:0;pointer-events:none}
 .cifra{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;padding:16px 20px;border-radius:14px;background:linear-gradient(145deg,#4a2030,#30131f)}
 .cifra b{font:400 clamp(44px,8vw,64px)/1 "DM Serif Display",Georgia,serif;color:var(--gold)}
 .cifra span{color:#f6e6e2;font-weight:800;font-size:17px}
@@ -277,6 +307,15 @@ const TEXTOS = {
   bloqueoTitulo: "Todavía no 😔",
   bloqueoTexto: "La {dia} no se puede abrir hasta el {dia} de diciembre. {espera} jajsjaj 👻",
   bloqueoBoton: "Vale, me espero",
+  // Bloques extra de cada día
+  juegos: {quien:"¿Quién dijo esto?", completa:"Completa la frase", vf:"¿Verdad o mentira?", opciones:"Pregunta sobre nosotros", memory:"Encuentra las parejas", rasca:"Rasca"},
+  verdad: "Verdad", mentira: "Mentira",
+  memoryFin: "Bieeen, todas encontradas 🫶",
+  rascaAqui: "Rasca aquí 👆",
+  quienBien: "Bieeen 🫶",
+  quienMal: "Nop jajsjaj",
+  quienLoDijo: "Lo dijo {quien} el {fecha}",
+  datoTitulo: "Dato del chat",
   etiquetas: {cita:"Hoy toca plan",intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
 };
 const AÑO = 2026;
@@ -288,6 +327,12 @@ const DIAS = [
   // Tipos: "frase" | "chat" | "imagen" | "audio" | "video" | "enlace" | "resumen".
   // En chat: [quién, mensaje], con "H" = Héctor y "S" = Sofía.
   // El día 24 también usa grandes, duelos, meses, carta y firma.
+  // EXTRAS (desde el día 3): quien:["frase","H" o "S","fecha"] = juego ¿Quién dijo esto?
+  //   audioExtra:"media/NN.mp3" + antesAudio:"..." = audio extra (arriba; con audioAbajo:true va al final).
+//   juego:{...} = minijuego del día. Tipos: "quien" (frase, quien H/S, fecha), "completa" (frase con ___, opciones, ok = posición de la buena empezando en 0, fuente),
+//     "vf" (frase, verdad true/false, fuente), "opciones" (pregunta, opciones, ok, fuente), "memory" (fotos: 4 fotos), "rasca" (foto o texto, fuente)
+//   dato:"..." = dato del chat. Foto extra: sube media/extra-05.jpg (con el número del día)
+  //   y sale sola; si no está subida, no sale nada. fotoExtraTexto:"..." pone un pie debajo.
   // DÍA 01 — Presentación (tipo "intro": foto, parrafos, leyenda, chat)
   {d:1, tipo:"intro", titulo:"Holaa nenaa 💞", archivo:"media/01.jpg",
     parrafos:["Esto es un calendario de adviento q te he hecho yo, pa q este diciembre tengas algo mío cada día hasta Nochebuena 🫶","Cada día se abre una casilla nueva. Hay fotos nuestras, cosas q nos hemos dicho por WhatsApp, algún audio mío y la del 24 es especial.","Y no intentes abrir las q no tocan q no se puede jajsjaj 👻"],
@@ -298,61 +343,86 @@ const DIAS = [
   // DÍA 02 — De mis favoritas
   {d:2, tipo:"imagen", titulo:"Top fotos que tenemos", archivo:"media/02.jpg", texto:"Tú y yo en el cumple de tu hermano, de las pocas fotos buenas que tenemos ajasjajsa 💞💞💞"},
   // DÍA 03 — Momentos estelares
-  {d:3, tipo:"chat", titulo:"Mostrando superioridad a mi cuñado", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj y lo peor es q me paso 2 veces jajsjja"},
-  // DÍA 04 — Lo sigo pensando
-  {d:4, tipo:"chat", titulo:"Esto es verdad", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞",
+  {d:3, tipo:"chat", titulo:"Mostrando superioridad a mi cuñado", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj y lo peor es q me paso 2 veces jajsjja", fotoExtraTexto:"Tú cuando hay comida jajsjaj",
+    juego:{tipo: "quien", frase: "una buena novia me hubiese dado fideua", quien: "H", fecha: "18 ago 2026"}, dato:"Desde el 1 de febrero no ha pasado ni un día sin q nos escribamos. 302 días seguidos (contados hasta el 29 de noviembre)"},
+  // DÍA 04 — Examen (audio de suerte arriba + chat)
+  {d:4, tipo:"chat", titulo:"Mucha suerte hoy perikita", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞",
     // Audio extra arriba del todo (suerte en el examen). Si el archivo no está subido, simplemente no sale
-    audioExtra:"media/04.mp3", antesAudio:"Lo primero: mucha suerte hoy en el examen nenaa 🫶"},
-  // DÍA 05 — Audio
-  {d:5, tipo:"audio", titulo:"Mucha suerte hoy perikita", archivo:"media/05.mp3", texto:"Ponte los cascos 🫶"},
+    audioExtra:"media/04.mp3", antesAudio:"Ponte los cascos antes del examen 🫶",
+    juego:{tipo: "completa", frase: "ACUERDATE DE LOS ___ DE LA SUERTE", opciones: ["CALCETINES", "ZAPATOS", "PENDIENTES"], ok: 1, fuente: "Me lo dijiste tú el 22 de agosto. Hoy póntelos jajsjaj"}, dato:"Nos mandamos de media unos 266 mensajes al día jajsjaj"},
+  // DÍA 05 — Lusiano
+  {d:5, tipo:"chat", titulo:"Lusiano", fecha:"27 jul 2026", chat:[["H","Lusiano q se a qué hora tiras la basura"],["H","Q no te encuentre yo"],["S","Voy a salir del contenedor y vamos a tener un problema"],["H","Lusiano q te hago un mataleon"]], texto:"Jajsjajsjsj no puedo con esto",
+    juego:{tipo: "vf", frase: "Tú has dicho \"illo\" más veces q yo", verdad: true, fuente: "Tú 401 veces, yo 164 jajsjaj"}, dato:"La hora a la q más hablamos es la 1 de la tarde"},
   // DÍA 06 — Tres poses, cero dignidad
-  {d:6, tipo:"imagen", titulo:"Una de mis fotos favoritas", archivo:"media/06.jpg", texto:"No hay ni una normal jajsjajs"},
+  {d:6, tipo:"imagen", titulo:"Una de mis fotos favoritas", archivo:"media/06.jpg", texto:"No hay ni una normal jajsjajs",
+    juego:{tipo: "memory", fotos: ["media/02.jpg", "media/06.jpg", "media/09.jpg", "media/17.jpg"]}, dato:"El día de la semana q más hablamos es el miércoles"},
   // DÍA 07 — La cita del lunes (tipo "cita": chat + tarjeta con detalles. Puedes añadir más filas en detalles)
   {d:7, tipo:"cita", titulo:"Hoy es el día 💞", fecha:"25 nov 2026",
     chat:[["H","Te propongo un plan"],["H","El 11 de diciembre"],["H","Cuando sea nuestro aniversario"],["H","Cita ultra romántica"],["H","Yo lo preparo todo"],["H","Tú solo"],["H","Estate preparada"],["S","Qué has pensado?"],["H","Pero quiero que sea sorpresa"]],
     detalles:[["Cuándo","Hoy, lunes 7"],["Qué","Cita ultra romántica"],["Por qué","Nuestros 8 meses"],["Tú solo","Estate preparada"]],
-    texto:"Lo celebramos hoy aunque sea el 11 jajsjaj. Q ganas de verte nenaa 🫶"},
+    texto:"Lo celebramos hoy aunque sea el 11 jajsjaj. Q ganas de verte nenaa 🫶",
+    juego:{tipo: "quien", frase: "Me duele en rl corazon. Que mi novio me oculte cosas", quien: "S", fecha: "25 nov 2026, cuando no te quería contar el plan"}, dato:"La primera vez q te llamé nena por aquí fue el 13 de febrero, con un \"Gus morninn nena\""},
   // DÍA 08 — Los retos + mi respuesta (chat y audio en la misma casilla)
-  {d:8, tipo:"audio", titulo:"Esto me dolió", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], antesAudio:"Mi respuesta:", archivo:"media/08.mp3", texto:"Escúchalo entero eh"},
+  {d:8, tipo:"audio", titulo:"Esto me dolió", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], antesAudio:"Mi respuesta:", archivo:"media/08.mp3", texto:"Escúchalo entero eh",
+    juego:{tipo: "opciones", pregunta: "¿Cuál es el emoji q más usamos los 2?", opciones: ["💞", "🫶", "😂"], ok: 1, fuente: "🫶 882 veces entre los 2"}, dato:"Tú has dicho \"illo\" 401 veces. Yo 164"},
   // DÍA 09 — Viendo el eclipse
-  {d:9, tipo:"imagen", titulo:"El eclipse", archivo:"media/09.jpg", texto:"Q guapos con las gafas jajsjaj"},
+  {d:9, tipo:"imagen", titulo:"El eclipse", archivo:"media/09.jpg", texto:"Q guapos con las gafas jajsjaj",
+    juego:{tipo: "completa", frase: "Hay que hacer ___ para ponerse eso bien", opciones: ["yoga", "brujería", "un tutorial"], ok: 1, fuente: "Lo dije yo el 20 de agosto jajsjaj"}, dato:"Te has reído con \"jajaja\" 1.626 veces, yo 291 (yo soy más de jajsjaj)"},
   // DÍA 10 — Pregunta trampa
-  {d:10, tipo:"chat", titulo:"Esto lo tengo q aclarar", fecha:"8 nov 2026", chat:[["S","Estas enamorado de mi"],["H","Bastante la vd"],["H","Estoy loquito por tus huesos"],["S","Como bastante"],["S","No estás completamente enamorado de mi"],["S","Solo una parte"]], texto:"Completamente enamorado, q quede claro 🫶"},
+  {d:10, tipo:"chat", titulo:"Esto lo tengo q aclarar", fecha:"8 nov 2026", chat:[["S","Estas enamorado de mi"],["H","Bastante la vd"],["H","Estoy loquito por tus huesos"],["S","Como bastante"],["S","No estás completamente enamorado de mi"],["S","Solo una parte"]], texto:"Completamente enamorado, q quede claro 🫶",
+    juego:{tipo: "rasca", foto: "media/rasca-10.jpg", fuente: "Otra foto nuestra 💞"}, dato:"Te he dicho \"nena\" 297 veces. Tú a mí 2 jajsjaj"},
   // DÍA 11 — 8 meses (cifra: número grande arriba del chat)
   {d:11, tipo:"chat", titulo:"8 meses 💞", cifra:["244","días juntos"], fecha:"11 y 12 abr 2026",
     chat:[["H","Q estaba un poquillo nervioso jasjsjjsja"],["S","Pobresillo"],["S","Que no muerdo"],["S","No estarás hoy más nervioso?? Xdd"],["H","No me alteres mas"],["H","Hay q ser positivo"],["S","Me ha gustado mucho lo que tenías preparado hoy"],["S","Gracias guapo 💗💗"],["S","Las he puesto para que se sequen entre libros con peso"]],
-    texto:"Hoy hace 8 meses de esto. Ese día estaba nerviosísimo y mira ahora jajsjaj. Gracias por estos 8 meses nenaa, son los mejores q he tenido. Te quiero muchísimo 💞💞💞"},
+    audioExtra:"media/11.mp3", antesAudio:"Un audio pa ti por los 8 meses 💞",
+    texto:"Hoy hace 8 meses de esto. Ese día estaba nerviosísimo y mira ahora jajsjaj. Gracias por estos 8 meses nenaa, son los mejores q he tenido. Te quiero muchísimo 💞💞💞",
+    juego:{tipo: "quien", frase: "Te oferto ser la mejor novia", quien: "S", fecha: "29 jul 2026"}, dato:"El primer \"lov yu\" q te mandé fue esa misma noche, a las 2:49 de la mañana"},
   // DÍA 12 — Esto lo dijiste tú
-  {d:12, tipo:"frase", titulo:"Esto me lo dijiste tú", texto:"Me ha dejado más enamorada si podía 😍😍", autor:"Sofía", fecha:"28 ago 2026", pie:"Q bonito 💞"},
+  {d:12, tipo:"frase", titulo:"Esto me lo dijiste tú", texto:"Me ha dejado más enamorada si podía 😍😍", autor:"Sofía", fecha:"28 ago 2026", pie:"Q bonito 💞",
+    juego:{tipo: "vf", frase: "El mes q más hablamos fue agosto", verdad: false, fuente: "Fue octubre: 11.346 mensajes"}, dato:"Te he deseado suerte 121 veces por aquí (y las q quedan)"},
   // DÍA 13 — Nuestra mejor cara
-  {d:13, tipo:"imagen", titulo:"Esta me encanta", archivo:"media/13.jpg", texto:"Mira q caras jajsjaj"},
+  {d:13, tipo:"imagen", titulo:"Esta me encanta", archivo:"media/13.jpg", texto:"Mira q caras jajsjaj",
+    juego:{tipo: "completa", frase: "Quiero ya mi mantita de ___", opciones: ["pelito", "osito", "Ikea"], ok: 0, fuente: "Lo dije yo el 23 de octubre"}, dato:"Nos hemos mandado 12.853 fotos, audios y stickers"},
   // DÍA 14 — Casi me sale
-  {d:14, tipo:"chat", titulo:"Me equivoqué jajsjaj", fecha:"12 sep 2026", chat:[["S","Que no soy mandona"],["H","Happy Life Happy wife"],["S","So tonto"],["H","No mierda al revés ajsjsja"]], texto:"Happy wife happy life, ahora sí"},
+  {d:14, tipo:"chat", titulo:"Me equivoqué jajsjaj", fecha:"12 sep 2026", chat:[["S","Que no soy mandona"],["H","Happy Life Happy wife"],["S","So tonto"],["H","No mierda al revés ajsjsja"]], texto:"Happy wife happy life, ahora sí",
+    juego:{tipo: "opciones", pregunta: "¿Cuántas veces nos hemos pedido perdón por aquí?", opciones: ["44", "144", "344"], ok: 1, fuente: "144: yo 79 y tú 65"}, dato:"La primera vez q te dije te amo por aquí fue el 31 de julio"},
   // DÍA 15 — A las dos de la mañana
-  {d:15, tipo:"chat", titulo:"Eres muy importante para mí", fecha:"18 oct 2026", chat:[["S","Beibi"],["H","Yo si que te quiero beibi"],["H","Eres muy importante para mí 💓💓"],["S","Que bonito eres 💕💕💕"],["H","Y tú masss 🫶"]], texto:"Y lo sigues siendo 💓"},
+  {d:15, tipo:"chat", titulo:"Eres muy importante para mí", fecha:"18 oct 2026", chat:[["S","Beibi"],["H","Yo si que te quiero beibi"],["H","Eres muy importante para mí 💓💓"],["S","Que bonito eres 💕💕💕"],["H","Y tú masss 🫶"]], texto:"Y lo sigues siendo 💓",
+    juego:{tipo: "quien", frase: "Huelga de hambre por no desayunar con mi novia", quien: "H", fecha: "29 oct 2026"}, dato:"Has dicho muak 20 veces y yo 6. Me debes besos jajsjaj"},
   // DÍA 16 — Gracias
-  {d:16, tipo:"audio", titulo:"Un audio pa ti", archivo:"media/16.mp3", texto:"Escúchalo con calma nenaa 💞"},
+  {d:16, tipo:"audio", titulo:"Un audio pa ti", archivo:"media/16.mp3", texto:"Escúchalo con calma nenaa 💞",
+    juego:{tipo: "vf", frase: "Yo te he dado más buenos días q tú a mí", verdad: true, fuente: "Yo 107, tú 66 jajsjaj"}, dato:"Hemos dicho \"pierna\" 96 veces. Ya sabemos qué día del gym no nos gusta jajsjaj"},
   // DÍA 17 — Verano
-  {d:17, tipo:"imagen", titulo:"Verano", archivo:"media/17.jpg", texto:"Q ganas de q llegue el siguiente 🫶"},
+  {d:17, tipo:"imagen", titulo:"Verano", archivo:"media/17.jpg", texto:"Q ganas de q llegue el siguiente 🫶",
+    juego:{tipo: "memory", fotos: ["media/01.jpg", "media/13.jpg", "media/19.jpg", "media/21.jpg"]}, dato:"Te he llamado guapa unas 300 veces"},
   // DÍA 18 — Debate sin resolver
-  {d:18, tipo:"chat", titulo:"Esto no se ha acabado", fecha:"20 nov 2026", chat:[["S","MUCHISIIIIIIIIISIIIIISIIIIIISIIIIMOOOOO MÁS"],["S","Que tu a mi"],["S","Eso está claro"],["H","Nouppo"],["H","Yo te quiero infinito más que tú me quieres a miii"],["S","No te pases"]], texto:"Te quiero yo más, eso q quede claro"},
+  {d:18, tipo:"chat", titulo:"Esto no se ha acabado", fecha:"20 nov 2026", chat:[["S","MUCHISIIIIIIIIISIIIIISIIIIIISIIIIMOOOOO MÁS"],["S","Que tu a mi"],["S","Eso está claro"],["H","Nouppo"],["H","Yo te quiero infinito más que tú me quieres a miii"],["S","No te pases"]], texto:"Te quiero yo más, eso q quede claro", fotoExtraTexto:"Así estamos siempre jajsjaj",
+    juego:{tipo: "completa", frase: "Q ganas de verte correr detrás de un ___ cuando te lo lance", opciones: ["balón", "palo", "frisbee"], ok: 1, fuente: "Lo dije yo el 23 de junio jajsjaj"}, dato:"El récord de \"muchos\" en un mensaje lo tengo yo: 66 seguidos, el 20 de noviembre"},
   // DÍA 19 — Tú con el móvil, yo contigo
-  {d:19, tipo:"imagen", titulo:"Esta tbm me encanta", archivo:"media/19.jpg", texto:"Q a gusto estaba ahí"},
+  {d:19, tipo:"imagen", titulo:"Esta tbm me encanta", archivo:"media/19.jpg", texto:"Q a gusto estaba ahí",
+    juego:{tipo: "opciones", pregunta: "¿Cuántos mensajes nos mandamos el día q más hablamos?", opciones: ["322", "522", "722"], ok: 2, fuente: "722, el 21 de septiembre"}, dato:"El mensaje más largo q te he mandado tiene 3.695 letras jajsjaj"},
   // DÍA 20 — Mi cumple, versión Sofía
-  {d:20, tipo:"chat", titulo:"Mi cumple", fecha:"20 jul 2026, 2:48 de la mañana", chat:[["S","ES TU CUMPLE"],["S","COMO NO ME DICES NADA"],["S","FELIZ CUMPLEEE GUAPO MIOO"],["S","Eres el mejor novio"],["S","Lof yu 💞"]], texto:"La mejor felicitación q me podías dar jajsjaj 💞"},
+  {d:20, tipo:"chat", titulo:"Mi cumple", fecha:"20 jul 2026, 2:48 de la mañana", chat:[["S","ES TU CUMPLE"],["S","COMO NO ME DICES NADA"],["S","FELIZ CUMPLEEE GUAPO MIOO"],["S","Eres el mejor novio"],["S","Lof yu 💞"]], texto:"La mejor felicitación q me podías dar jajsjaj 💞",
+    juego:{tipo: "rasca", texto: "Cualquier plan si estás tú es top tier", fuente: "Te lo dije el 29 de agosto y sigue siendo verdad 🫶"}, dato:"Nos hemos mandado 685 mensajes entre las 4 y las 7 de la mañana"},
   // DÍA 21 — Foto robada
-  {d:21, tipo:"imagen", titulo:"Esta no sé ni pq la tengo", archivo:"media/21.jpg", texto:"Tú y tus fotos jajsjajsj"},
+  {d:21, tipo:"imagen", titulo:"Esta no sé ni pq la tengo", archivo:"media/21.jpg", texto:"Tú y tus fotos jajsjajsj",
+    juego:{tipo: "quien", frase: "Voy a matar el amor con ese camiseta", quien: "S", fecha: "26 may 2026"}, dato:"Nos hemos mandado 59 mensajes q luego hemos borrado jajsjaj"},
   // DÍA 22 — Esa noche
-  {d:22, tipo:"chat", titulo:"Lo q te dije esa noche", fecha:"3 oct 2026", chat:[["H","Eres lo mejor q me ha pasado en mi vida… desde que te conocí y empezamos a hablar me llenaste de una forma que no puedo describir, pq por primera vez en mucho tiempo he sido bastante feliz, y gracias a ti me estoy esforzando todos los días para ser mejor persona"],["S","Yo sí que te quiero tonto 💓💓💓"],["S","No me hagas llorar"],["S","Otra vez"],["H","Pues lloras conmigo jajssjaj"],["S","Si esq eres lo más bonito que hay"],["S","Todo corazón"],["S","To de Dios menos los zapatos"]], texto:"Y lo sigo pensando igual 💞"},
+  {d:22, tipo:"chat", titulo:"Lo q te dije esa noche", fecha:"3 oct 2026", chat:[["H","Eres lo mejor q me ha pasado en mi vida… desde que te conocí y empezamos a hablar me llenaste de una forma que no puedo describir, pq por primera vez en mucho tiempo he sido bastante feliz, y gracias a ti me estoy esforzando todos los días para ser mejor persona"],["S","Yo sí que te quiero tonto 💓💓💓"],["S","No me hagas llorar"],["S","Otra vez"],["H","Pues lloras conmigo jajssjaj"],["S","Si esq eres lo más bonito que hay"],["S","Todo corazón"],["S","To de Dios menos los zapatos"]], texto:"Y lo sigo pensando igual 💞",
+    juego:{tipo: "vf", frase: "Me has llamado tonto más veces q yo a ti tonta", verdad: false, fuente: "Tú 41 tonto, yo 44 tonta jajsjaj"}, dato:"Los te quiero han ido subiendo: en febrero 8 y en octubre 132"},
   // DÍA 23 — Lo que te escribí de madrugada
-  {d:23, tipo:"chat", titulo:"Lo q te escribí el otro día", fecha:"28 nov 2026", chat:[["H","No me puedo dormir por la cacho siesta de 2h q me he echado"],["H","Sabiendo q estás dormida aprovecho para decirte"],["H","Lo mucho q te quiero y lo importante q eres para mí 🫶🫶🫶"],["H","Y me voy a esforzar siempre lo máximo posible para que estés lo más cómoda y feliz posible 🫶"],["S","Oooooooo"],["S","Q bonito eres"]], texto:"Mañana la última nenaa 🫶"},
+  {d:23, tipo:"chat", titulo:"Lo q te escribí el otro día", fecha:"28 nov 2026", chat:[["H","No me puedo dormir por la cacho siesta de 2h q me he echado"],["H","Sabiendo q estás dormida aprovecho para decirte"],["H","Lo mucho q te quiero y lo importante q eres para mí 🫶🫶🫶"],["H","Y me voy a esforzar siempre lo máximo posible para que estés lo más cómoda y feliz posible 🫶"],["S","Oooooooo"],["S","Q bonito eres"]], texto:"Mañana la última nenaa 🫶",
+    juego:{tipo: "completa", frase: "Hasta cuando ni naciste ya me estabas ___", opciones: ["queriendo", "buscando", "esperando"], ok: 0, fuente: "Lo dije yo el 19 de noviembre"}, dato:"Las buenas noches más tardías fueron mías: a las 5:19 de la mañana, el 3 de mayo jajsjaj"},
   // DÍA 24 — Nuestro año en WhatsApp
   {d:24, tipo:"resumen", titulo:"Todo lo q hemos hablado este año", texto:"Lo he contado todo, desde febrero hasta el 29 de noviembre jajsjaj",
     grandes:[["81.246","mensajes"],["323","días hablando"],["4.375","veces riéndonos"],["3.103","mensajes entre las 2 y las 6 de la mañana"],["882","veces 🫶"],["722","mensajes el 21 de septiembre, nuestro récord"]],
     duelos:[["Quién escribe más",["Sofía",41082],["Héctor",40164],"Ganas tú por 918 jajsjaj"],["Te quieros",["Héctor",281],["Sofía",114],"Aquí gano yo 🫶"],["Buenas noches",["Sofía",204],["Héctor",163],"Aquí ganas tú"],["Fotos, audios y stickers",["Héctor",6624],["Sofía",6229],"Casi igual"]],
     meses:[["Feb",7909],["Mar",6163],["Abr",5668],["May",5280],["Jun",5733],["Jul",8254],["Ago",9387],["Sep",11080],["Oct",11346],["Nov",9623]],
     carta:["Perikita 💞","Ya es la última casilla, así q aprovecho para decirte un par de cosas.","Este año ha sido el mejor de mi vida y es gracias a ti. Desde q empezamos a hablar me has hecho muy feliz, y de vd q eres lo mejor q me ha pasado.","Me encanta todo lo q hacemos juntos, aunque sea jugar al Minecraft a las tantas, ir al yim o estar en mi casa con la manta sin hacer na.","Gracias por tenerme tanta paciencia y por quererme como me quieres. Yo me voy a seguir esforzando siempre para q estés lo más feliz posible 🫶","Q ganas de todo lo q nos queda, y de la semana en la playa jajsjaj","Feliz Nochebuena nenaa, te quiero muchísimo 💞💞💞"],
-    firma:"Héctor"}
+    firma:"Héctor",
+    // Audio al final, debajo de la carta
+    audioExtra:"media/24.mp3", antesAudio:"Y pa terminar, un audio mío 🫶", audioAbajo:true,
+    juego:{tipo: "quien", frase: "Pq yo te quiero con todas mis células del cuerpo", quien: "H", fecha: "20 nov 2026"}}
 ];
 const NOMBRE = {H:"Héctor", S:"Sofía"};
 /* ================= FIN DEL BLOQUE PERSONALIZABLE ================= */
@@ -443,7 +513,8 @@ function mostrar(d){
   if(x.tipo==="audio" && x.chat) h = chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"") + `<p class="pre">${esc(x.antesAudio||"")}</p>` + h;
   if(x.tipo==="cita") h += chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"")
       + `<div class="ticket">${x.detalles.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
-  if(x.audioExtra) h = `<div class="extra"><p class="pre">${esc(x.antesAudio||"")}</p><audio controls preload="metadata" src="${esc(x.audioExtra)}"></audio></div>` + h;
+  const extraHTML = x.audioExtra ? `<div class="extra"><p class="pre">${esc(x.antesAudio||"")}</p><audio controls preload="metadata" src="${esc(x.audioExtra)}"></audio></div>` : "";
+  if(x.audioExtra && !x.audioAbajo) h = `<div class="extra"><p class="pre">${esc(x.antesAudio||"")}</p><audio controls preload="metadata" src="${esc(x.audioExtra)}"></audio></div>` + h;
   if(x.tipo==="chat") h += `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>` + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
   if(x.tipo==="resumen"){
     const fmt = n => n.toLocaleString("es-ES");
@@ -460,9 +531,16 @@ function mostrar(d){
     <div class="letter">${x.carta.map(t=>`<p>${esc(t)}</p>`).join("")}<p class="sig">${esc(x.firma)}</p></div>`;
   }
   if(x.tipo==="frase") h += `<p class="quote">“${esc(x.texto)}”</p>` + (x.autor?`<p class="src">${esc(x.autor)}${x.fecha?", "+esc(x.fecha):""}</p>`:"") + (x.pie?`<p>${esc(x.pie)}</p>`:"");
-  else if(x.texto) h += `<p>${esc(x.texto)}</p>`;
+  else if(x.texto && x.tipo!=="resumen") h += `<p>${esc(x.texto)}</p>`;
   if(x.tipo==="enlace") h += `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(TEXTOS.abrir)}</a>`;
+  if(x.audioAbajo) h += extraHTML;
+  if(d>=3) h += `<figure class="fx" hidden><img src="media/extra-${String(d).padStart(2,"0")}.jpg" alt="">${x.fotoExtraTexto?`<figcaption>${esc(x.fotoExtraTexto)}</figcaption>`:""}</figure>`;
+  if(x.dato) h += `<div class="dato"><span>${esc(TEXTOS.datoTitulo)}</span><p>${esc(x.dato)}</p></div>`;
+  if(x.juego) h += juegoHTML(x.juego);
   cbody.innerHTML = h;
+  const fx = cbody.querySelector(".fx");
+  if(fx){ const fi = fx.querySelector("img"); fi.addEventListener("load",()=>fx.hidden=false,{once:true}); fi.addEventListener("error",()=>fx.remove(),{once:true}); }
+  const jz = cbody.querySelector(".quiz"); if(jz) juegoInit(jz, x.juego);
   const m = cbody.querySelector("img:not(.hero),:not(.extra)>audio,video");
   const hero = cbody.querySelector(".hero"); if(hero) hero.addEventListener("error",()=>hero.remove(),{once:true});
   const ex = cbody.querySelector(".extra audio"); if(ex) ex.addEventListener("error",()=>ex.parentNode.remove(),{once:true});
@@ -470,6 +548,61 @@ function mostrar(d){
   document.querySelector(".card").classList.toggle("wide", x.tipo==="resumen"||x.tipo==="intro");
   veil.hidden = false;
   document.getElementById("close").focus();
+}
+/* ---------- MINIJUEGOS ---------- */
+function juegoHTML(j){
+  const head = `<span>${esc(TEXTOS.juegos[j.tipo]||"")}</span>`;
+  const btns = arr => `<div class="qb">${arr.map((t,i)=>`<button class="qbtn" data-i="${i}">${esc(t)}</button>`).join("")}</div>`;
+  if(j.tipo==="quien") return `<div class="quiz">${head}<p class="qq">“${esc(j.frase)}”</p><div class="qb"><button class="qbtn" data-w="H">${esc(NOMBRE.H)}</button><button class="qbtn" data-w="S">${esc(NOMBRE.S)}</button></div><p class="qr" hidden></p></div>`;
+  if(j.tipo==="completa") return `<div class="quiz">${head}<p class="qq">“${esc(j.frase).replace("___",'<em class="hole">_____</em>')}”</p>${btns(j.opciones)}<p class="qr" hidden></p></div>`;
+  if(j.tipo==="opciones") return `<div class="quiz">${head}<p class="qq">${esc(j.pregunta)}</p>${btns(j.opciones)}<p class="qr" hidden></p></div>`;
+  if(j.tipo==="vf") return `<div class="quiz">${head}<p class="qq">“${esc(j.frase)}”</p>${btns([TEXTOS.verdad,TEXTOS.mentira])}<p class="qr" hidden></p></div>`;
+  if(j.tipo==="memory"){
+    const cards = j.fotos.flatMap((f,i)=>[i,i]).map(v=>({v,r:Math.random()})).sort((a,b)=>a.r-b.r);
+    return `<div class="quiz">${head}<div class="mem">${cards.map(c=>`<button class="mc" data-v="${c.v}" aria-label="carta"><img src="${esc(j.fotos[c.v])}" alt=""></button>`).join("")}</div><p class="qr" hidden></p></div>`;
+  }
+  if(j.tipo==="rasca") return `<div class="quiz">${head}<div class="scr">${j.foto?`<img src="${esc(j.foto)}" alt="">`:`<p class="qq big">“${esc(j.texto)}”</p>`}<canvas></canvas></div><p class="qr" hidden></p></div>`;
+  return "";
+}
+function juegoInit(q, j){
+  const qr = q.querySelector(".qr");
+  const fin = (ok, extra) => { qr.hidden=false; qr.textContent = (ok===null?"":(ok?TEXTOS.quienBien:TEXTOS.quienMal)+" · ") + extra; };
+  if(j.tipo==="quien"){
+    q.addEventListener("click", e=>{ const b=e.target.closest(".qbtn"); if(!b||q.classList.contains("done")) return; q.classList.add("done");
+      q.querySelectorAll(".qbtn").forEach(x=>x.classList.add(x.dataset.w===j.quien?"right":"wrong"));
+      fin(b.dataset.w===j.quien, TEXTOS.quienLoDijo.replace("{quien}",NOMBRE[j.quien]).replace("{fecha}",j.fecha)); });
+  }
+  if(j.tipo==="completa"||j.tipo==="opciones"||j.tipo==="vf"){
+    const good = j.tipo==="vf" ? (j.verdad?0:1) : j.ok;
+    q.addEventListener("click", e=>{ const b=e.target.closest(".qbtn"); if(!b||q.classList.contains("done")) return; q.classList.add("done");
+      q.querySelectorAll(".qbtn").forEach(x=>x.classList.add(+x.dataset.i===good?"right":"wrong"));
+      const h=q.querySelector(".hole"); if(h) h.textContent=j.opciones[good];
+      fin(+b.dataset.i===good, j.fuente||""); });
+  }
+  if(j.tipo==="memory"){
+    let open=[], found=0, lock=false;
+    q.addEventListener("click", e=>{ const c=e.target.closest(".mc"); if(!c||lock||c.classList.contains("up")) return;
+      c.classList.add("up"); open.push(c);
+      if(open.length===2){ lock=true; const [a,b]=open;
+        if(a.dataset.v===b.dataset.v){ a.classList.add("got"); b.classList.add("got"); open=[]; lock=false; if(++found===j.fotos.length) fin(null, TEXTOS.memoryFin); }
+        else setTimeout(()=>{ a.classList.remove("up"); b.classList.remove("up"); open=[]; lock=false; }, 800); }
+    });
+  }
+  if(j.tipo==="rasca"){
+    const box=q.querySelector(".scr"), cv=box.querySelector("canvas"), cx=cv.getContext("2d");
+    const paint=()=>{ const r={width:box.clientWidth,height:box.clientHeight}; if(!r.width) return; cv.width=r.width; cv.height=r.height;
+      const g=cx.createLinearGradient(0,0,r.width,r.height); g.addColorStop(0,"#e9bd70"); g.addColorStop(1,"#c9953f");
+      cx.fillStyle=g; cx.fillRect(0,0,r.width,r.height); cx.fillStyle="#3a0d1f"; cx.font="800 18px 'Nunito Sans',sans-serif"; cx.textAlign="center"; cx.fillText(TEXTOS.rascaAqui, r.width/2, r.height/2+6); };
+    let down=false, n=0;
+    const roR = new ResizeObserver(()=>{ if(n===0) paint(); }); roR.observe(box);
+    const scratch=e=>{ if(!down) return; e.preventDefault(); const r=cv.getBoundingClientRect();
+      cx.globalCompositeOperation="destination-out"; cx.beginPath(); cx.arc(e.clientX-r.left, e.clientY-r.top, 22, 0, 7); cx.fill();
+      if(++n%12===0){ const d=cx.getImageData(0,0,cv.width,cv.height).data; let c=0; for(let i=3;i<d.length;i+=64) if(d[i]===0) c++;
+        if(c/(d.length/64)>0.5){ cv.classList.add("gone"); fin(null, j.fuente||""); down=false; } } };
+    cv.addEventListener("pointerdown", e=>{ down=true; cv.setPointerCapture(e.pointerId); scratch(e); });
+    cv.addEventListener("pointermove", scratch);
+    cv.addEventListener("pointerup", ()=>down=false);
+  }
 }
 function bloqueo(d, espera){
   document.getElementById("cday").textContent = TEXTOS.dia.replace("{dia}", d);
