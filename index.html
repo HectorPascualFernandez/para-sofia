@@ -165,6 +165,7 @@ main{max-width:1160px;padding-bottom:72px}
 .lock svg{width:36px;height:36px;fill:var(--gold)}
 .card button.ok{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;margin-top:8px;border:0;border-radius:99px;background:var(--red);color:#fff;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 5px 14px #a8324b33}
 .card button.ok:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.extra{margin:0 0 18px;padding:14px 16px 4px;border-radius:14px;background:#fff8f1;border:1px solid #e9bd7066}
 .cifra{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;padding:16px 20px;border-radius:14px;background:linear-gradient(145deg,#4a2030,#30131f)}
 .cifra b{font:400 clamp(44px,8vw,64px)/1 "DM Serif Display",Georgia,serif;color:var(--gold)}
 .cifra span{color:#f6e6e2;font-weight:800;font-size:17px}
@@ -299,7 +300,9 @@ const DIAS = [
   // DÍA 03 — Momentos estelares
   {d:3, tipo:"chat", titulo:"uno de mis mejores momentos", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj"},
   // DÍA 04 — Lo sigo pensando
-  {d:4, tipo:"chat", titulo:"Esto es verdad", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞"},
+  {d:4, tipo:"chat", titulo:"Esto es verdad", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞",
+    // Audio extra arriba del todo (suerte en el examen). Si el archivo no está subido, simplemente no sale
+    audioExtra:"media/04.mp3", antesAudio:"Lo primero: mucha suerte hoy en el examen nenaa 🫶"},
   // DÍA 05 — Audio
   {d:5, tipo:"audio", titulo:"Otro audio mío", archivo:"media/05.mp3", texto:"Ponte los cascos 🫶"},
   // DÍA 06 — Tres poses, cero dignidad
@@ -440,6 +443,7 @@ function mostrar(d){
   if(x.tipo==="audio" && x.chat) h = chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"") + `<p class="pre">${esc(x.antesAudio||"")}</p>` + h;
   if(x.tipo==="cita") h += chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"")
       + `<div class="ticket">${x.detalles.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+  if(x.audioExtra) h = `<div class="extra"><p class="pre">${esc(x.antesAudio||"")}</p><audio controls preload="metadata" src="${esc(x.audioExtra)}"></audio></div>` + h;
   if(x.tipo==="chat") h += `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>` + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
   if(x.tipo==="resumen"){
     const fmt = n => n.toLocaleString("es-ES");
@@ -459,9 +463,10 @@ function mostrar(d){
   else if(x.texto) h += `<p>${esc(x.texto)}</p>`;
   if(x.tipo==="enlace") h += `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(TEXTOS.abrir)}</a>`;
   cbody.innerHTML = h;
-  const m = cbody.querySelector("img:not(.hero),audio,video");
+  const m = cbody.querySelector("img:not(.hero),:not(.extra)>audio,video");
   const hero = cbody.querySelector(".hero"); if(hero) hero.addEventListener("error",()=>hero.remove(),{once:true});
-  if(m) m.addEventListener("error",()=>{ m.outerHTML = falta; },{once:true});
+  const ex = cbody.querySelector(".extra audio"); if(ex) ex.addEventListener("error",()=>ex.parentNode.remove(),{once:true});
+  if(m && !m.closest(".extra")) m.addEventListener("error",()=>{ m.outerHTML = falta; },{once:true});
   document.querySelector(".card").classList.toggle("wide", x.tipo==="resumen"||x.tipo==="intro");
   veil.hidden = false;
   document.getElementById("close").focus();
