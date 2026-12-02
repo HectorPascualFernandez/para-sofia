@@ -165,6 +165,14 @@ main{max-width:1160px;padding-bottom:72px}
 .lock svg{width:36px;height:36px;fill:var(--gold)}
 .card button.ok{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;margin-top:8px;border:0;border-radius:99px;background:var(--red);color:#fff;font:800 16px "Nunito Sans",sans-serif;cursor:pointer;box-shadow:0 5px 14px #a8324b33}
 .card button.ok:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cifra{display:flex;align-items:baseline;gap:12px;margin:0 0 16px;padding:16px 20px;border-radius:14px;background:linear-gradient(145deg,#4a2030,#30131f)}
+.cifra b{font:400 clamp(44px,8vw,64px)/1 "DM Serif Display",Georgia,serif;color:var(--gold)}
+.cifra span{color:#f6e6e2;font-weight:800;font-size:17px}
+.ticket{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 16px;border-radius:16px;background:linear-gradient(145deg,#4a2030,#30131f);color:#f6e6e2;overflow:hidden;border:2px dashed #e9bd7088}
+.ticket div{padding:14px 16px;border-bottom:1px solid #ffffff14}
+.ticket div:nth-child(odd){border-right:1px solid #ffffff14}
+.ticket span{display:block;font-size:13px;font-weight:700;color:#e8c8c4}
+.ticket b{display:block;font:400 22px/1.2 "DM Serif Display",Georgia,serif;color:var(--gold);margin-top:3px}
 @media(max-width:900px){
   header,main{padding-left:22px;padding-right:22px}
   .board{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(106px,16vw,138px)}
@@ -268,7 +276,7 @@ const TEXTOS = {
   bloqueoTitulo: "Todavía no 😔",
   bloqueoTexto: "La {dia} no se puede abrir hasta el {dia} de diciembre. {espera} jajsjaj 👻",
   bloqueoBoton: "Vale, me espero",
-  etiquetas: {intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
+  etiquetas: {cita:"Hoy toca plan",intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
 };
 const AÑO = 2026;
 const DIAS = [
@@ -292,20 +300,25 @@ const DIAS = [
   {d:3, tipo:"chat", titulo:"uno de mis mejores momentos", fecha:"11 ago 2026", chat:[["H","Madre mía Sofía"],["H","Ha entrado el Eloy a la cocina"],["H","Y yo en calzoncillos pelando un aguacate"],["S","JAJAJAJJAJAAJ"],["S","Ai que no puede ser"]], texto:"Q vergüenza pasé jajsjajsj"},
   // DÍA 04 — Lo sigo pensando
   {d:4, tipo:"chat", titulo:"Esto es verdad", fecha:"11 jul 2026", chat:[["H","No si cada cosa q sale de tu boca me hace más feliz"],["S","Ouuuu que cuqui eres 🫶 amo"]], texto:"Lo sigo pensando 💞"},
-  // DÍA 05 — Palabras sabias
-  {d:5, tipo:"frase", titulo:"Q cariñosa eres 😔", texto:"Hasta cuando te digo asqueroso va con cariño", autor:"Sofía", fecha:"30 jun 2026", pie:"Ya lo sé ya jajsjaj"},
+  // DÍA 05 — Audio
+  {d:5, tipo:"audio", titulo:"Otro audio mío", archivo:"media/05.mp3", texto:"Ponte los cascos 🫶"},
   // DÍA 06 — Tres poses, cero dignidad
   {d:6, tipo:"imagen", titulo:"Una de mis fotos favoritas", archivo:"media/06.jpg", texto:"No hay ni una normal jajsjajs"},
-  // DÍA 07 — Una verdad incómoda
-  {d:7, tipo:"chat", titulo:"Esto me dolió", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], texto:"Mañana te respondo 😔"},
-  // DÍA 08 — Comunicado oficial
-  {d:8, tipo:"audio", titulo:"Mi respuesta", archivo:"media/08.mp3", texto:"Escúchalo entero eh"},
+  // DÍA 07 — La cita del lunes (tipo "cita": chat + tarjeta con detalles. Puedes añadir más filas en detalles)
+  {d:7, tipo:"cita", titulo:"Hoy es el día 💞", fecha:"25 nov 2026",
+    chat:[["H","Te propongo un plan"],["H","El 11 de diciembre"],["H","Cuando sea nuestro aniversario"],["H","Cita ultra romántica"],["H","Yo lo preparo todo"],["H","Tú solo"],["H","Estate preparada"],["S","Qué has pensado?"],["H","Pero quiero que sea sorpresa"]],
+    detalles:[["Cuándo","Hoy, lunes 7"],["Qué","Cita ultra romántica"],["Por qué","Nuestros 8 meses"],["Tú solo","Estate preparada"]],
+    texto:"Lo celebramos hoy aunque sea el 11 jajsjaj. Q ganas de verte nenaa 🫶"},
+  // DÍA 08 — Los retos + mi respuesta (chat y audio en la misma casilla)
+  {d:8, tipo:"audio", titulo:"Esto me dolió", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], antesAudio:"Mi respuesta:", archivo:"media/08.mp3", texto:"Escúchalo entero eh"},
   // DÍA 09 — Viendo el eclipse
   {d:9, tipo:"imagen", titulo:"El eclipse", archivo:"media/09.jpg", texto:"Q guapos con las gafas jajsjaj"},
   // DÍA 10 — Pregunta trampa
   {d:10, tipo:"chat", titulo:"Esto lo tengo q aclarar", fecha:"8 nov 2026", chat:[["S","Estas enamorado de mi"],["H","Bastante la vd"],["H","Estoy loquito por tus huesos"],["S","Como bastante"],["S","No estás completamente enamorado de mi"],["S","Solo una parte"]], texto:"Completamente enamorado, q quede claro 🫶"},
-  // DÍA 11 — Amenaza seria
-  {d:11, tipo:"chat", titulo:"Lusiano", fecha:"27 jul 2026", chat:[["H","Lusiano q se a qué hora tiras la basura"],["H","Q no te encuentre yo"],["S","Voy a salir del contenedor y vamos a tener un problema"],["H","Lusiano q te hago un mataleon"]], texto:"Jajsjajsjsj no puedo con esto"},
+  // DÍA 11 — 8 meses (cifra: número grande arriba del chat)
+  {d:11, tipo:"chat", titulo:"8 meses 💞", cifra:["244","días juntos"], fecha:"11 y 12 abr 2026",
+    chat:[["H","Q estaba un poquillo nervioso jasjsjjsja"],["S","Pobresillo"],["S","Que no muerdo"],["S","No estarás hoy más nervioso?? Xdd"],["H","No me alteres mas"],["H","Hay q ser positivo"],["S","Me ha gustado mucho lo que tenías preparado hoy"],["S","Gracias guapo 💗💗"],["S","Las he puesto para que se sequen entre libros con peso"]],
+    texto:"Hoy hace 8 meses de esto. Ese día estaba nerviosísimo y mira ahora jajsjaj. Gracias por estos 8 meses nenaa, son los mejores q he tenido. Te quiero muchísimo 💞💞💞"},
   // DÍA 12 — Esto lo dijiste tú
   {d:12, tipo:"frase", titulo:"Esto me lo dijiste tú", texto:"Me ha dejado más enamorada si podía 😍😍", autor:"Sofía", fecha:"28 ago 2026", pie:"Q bonito 💞"},
   // DÍA 13 — Nuestra mejor cara
@@ -351,6 +364,7 @@ const ICON = {
   chat:'<svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 011 1v10a1 1 0 01-1 1H10l-5 4v-4H4a1 1 0 01-1-1V5a1 1 0 011-1z"/></svg>',
   resumen:'<svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zm0 0l9 7 9-7M5 4h14v3H5z"/></svg>',
   intro:'<svg viewBox="0 0 24 24"><path d="M12 2l2.6 6.3L21 9l-5 4.4L17.5 20 12 16.6 6.5 20 8 13.4 3 9l6.4-.7z"/></svg>',
+  cita:'<svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm7 2.2c-.9-1-2.8-.8-2.8.9 0 1.5 2.8 3.4 2.8 3.4s2.8-1.9 2.8-3.4c0-1.7-1.9-1.9-2.8-.9z"/></svg>',
   enlace:'<svg viewBox="0 0 24 24"><path d="M9 4v11.3A3.5 3.5 0 1011 18V8h8V4z"/></svg>'
 };
 const ETIQ = TEXTOS.etiquetas;
@@ -421,6 +435,11 @@ function mostrar(d){
   else if(x.tipo==="imagen") h = `<img src="${esc(x.archivo)}" alt="${esc(x.texto||x.titulo)}">`;
   else if(x.tipo==="audio") h = `<audio controls preload="metadata" src="${esc(x.archivo)}"></audio>`;
   else if(x.tipo==="video") h = `<video controls playsinline preload="metadata" src="${esc(x.archivo)}"></video>`;
+  const chatHTML = c => `<div class="wa">${c.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>`;
+  if(x.cifra) h = `<div class="cifra"><b>${esc(x.cifra[0])}</b><span>${esc(x.cifra[1])}</span></div>` + h;
+  if(x.tipo==="audio" && x.chat) h = chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"") + `<p class="pre">${esc(x.antesAudio||"")}</p>` + h;
+  if(x.tipo==="cita") h += chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"")
+      + `<div class="ticket">${x.detalles.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
   if(x.tipo==="chat") h += `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>` + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
   if(x.tipo==="resumen"){
     const fmt = n => n.toLocaleString("es-ES");
