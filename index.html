@@ -314,8 +314,8 @@ const TEXTOS = {
   rascaAqui: "Rasca aquí 👆",
   quienBien: "Bieeen 🫶",
   quienMal: "Nop jajsjaj",
-  quienLoDijoH: "Lo dije yo el {fecha}",
-  quienLoDijoS: "Lo dijiste tú el {fecha}",
+  quienLoDijoH: "Lo dijo Héctor el {fecha}",
+  quienLoDijoS: "Lo dijo Sofía el {fecha}",
   datoTitulo: "Dato del chat",
   etiquetas: {cita:"Hoy toca plan",intro:"Empieza aquí",resumen:"La última",chat:"Un chat",frase:"Para leer",imagen:"Una foto",audio:"Para escuchar",video:"Un vídeo",enlace:"Una canción"}
 };
@@ -357,11 +357,12 @@ const DIAS = [
   // DÍA 06 — Tres poses, cero dignidad
   {d:6, tipo:"imagen", titulo:"Collage ultra quiut", archivo:"media/06.jpg", texto:"parecemos malitos pero me encanta hay que repetir 100%",
     juego:{tipo: "memory", fotos: ["media/02.jpg", "media/06.jpg", "media/09.jpg", "media/17.jpg"]}, dato:"El día de la semana q más hablamos es el miércoles"},
-  // DÍA 07 — La cita del lunes (tipo "cita": chat + tarjeta con detalles. Puedes añadir más filas en detalles)
-  {d:7, tipo:"cita", titulo:"Hoy es el día 💞", fecha:"25 nov 2026",
+  // DÍA 07 — La cita del lunes (tipo "cita": chat + antesTicket + tarjeta con detalles + texto)
+  {d:7, tipo:"cita", titulo:"Hoy es nuestro día 💞", fecha:"25 nov 2026",
     chat:[["H","Te propongo un plan"],["H","El 11 de diciembre"],["H","Cuando sea nuestro aniversario"],["H","Cita ultra romántica"],["H","Yo lo preparo todo"],["H","Tú solo"],["H","Estate preparada"],["S","Qué has pensado?"],["H","Pero quiero que sea sorpresa"]],
-    detalles:[["Cuándo","Hoy, lunes 7"],["Qué","Cita ultra romántica"],["Por qué","Nuestros 8 meses"],["Tú solo","Estate preparada"]],
-    texto:"Que ganas de verte nenaa 🫶",
+    antesTicket:"Bueno nenaa, ya te lo puedo contar. Esto es lo q te tenía preparado:",
+    detalles:[["Dónde","La Tartaruga"],["Cuándo","Hoy a las 22:30"],["Mesa para","Héctor y Sofía"],["Por qué","Nuestros 8 meses"]],
+    texto:"Llevo días con ganas de q llegue hoy. 8 meses contigo y cada día te quiero más q el anterior, de vd. Gracias por quererme como me quieres y por todo lo q me das sin darte ni cuenta 🫶 Esta noche es pa nosotros solos. Te quiero muchísimo perikita 💞💞💞",
     juego:{tipo: "quien", frase: "Me duele en el corazón que mi novio/a me oculte cosas", quien: "S", fecha: "25 nov 2026"}, dato:"La primera vez q te llamé nena por aquí fue el 13 de febrero, con un \"Gus morninn nena\""},
   // DÍA 08 — Los retos + mi respuesta (chat y audio en la misma casilla)
   {d:8, tipo:"audio", titulo:"Esto me dolió", fecha:"10 sep 2026", chat:[["S","Ns cómo lo haces"],["S","Pero pierdes TODOS los retos"],["H","Jadjsjjasjaja"],["S","Todos illo"]], antesAudio:"Mi respuesta:", archivo:"media/08.mp3", texto:"Escúchalo entero eh",
@@ -413,7 +414,7 @@ const DIAS = [
     juego:{tipo: "vf", frase: "Me has llamado tonto más veces q yo a ti tonta", verdad: false, fuente: "Tú 41 tonto, yo 44 tonta jajsjaj"}, dato:"Los te quiero han ido subiendo: en febrero 8 y en octubre 132"},
   // DÍA 23 — Lo que te escribí de madrugada
   {d:23, tipo:"chat", titulo:"Lo q te escribí el otro día", fecha:"28 nov 2026", chat:[["H","No me puedo dormir por la cacho siesta de 2h q me he echado"],["H","Sabiendo q estás dormida aprovecho para decirte"],["H","Lo mucho q te quiero y lo importante q eres para mí 🫶🫶🫶"],["H","Y me voy a esforzar siempre lo máximo posible para que estés lo más cómoda y feliz posible 🫶"],["S","Oooooooo"],["S","Q bonito eres"]], texto:"Mañana la última nenaa 🫶",
-    juego:{tipo: "completa", frase: "Hasta cuando ni naciste ya me estabas ___", opciones: ["queriendo", "buscando", "esperando"], ok: 0, fuente: "Lo dije yo el 19 de noviembre"}, dato:"Las buenas noches más tardías fueron mías: a las 5:19 de la mañana, el 3 de mayo jajsjaj"},
+    juego:{tipo: "completa", frase: "Pues desde que ___ yo creo", opciones: ["naciste", "te conocí", "te vi"], ok: 0, fuente: "Lo dijiste tú el 19 de noviembre, cuando te pregunté desde cuándo me querías 🫶"}, dato:"Las buenas noches más tardías fueron mías: a las 5:19 de la mañana, el 3 de mayo jajsjaj"},
   // DÍA 24 — Nuestro año en WhatsApp
   {d:24, tipo:"resumen", titulo:"Todo lo q hemos hablado este año", texto:"Lo he contado todo, desde febrero hasta el 29 de noviembre jajsjaj",
     grandes:[["81.246","mensajes"],["323","días hablando"],["4.375","veces riéndonos"],["3.103","mensajes entre las 2 y las 6 de la mañana"],["882","veces 🫶"],["722","mensajes el 21 de septiembre, nuestro récord"]],
@@ -425,7 +426,7 @@ const DIAS = [
     audioExtra:"media/24.mp3", antesAudio:"Y pa terminar, un audio mío 🫶", audioAbajo:true,
     juego:{tipo: "quien", frase: "Pq yo te quiero con todas mis células del cuerpo", quien: "H", fecha: "20 nov 2026"}}
 ];
-const NOMBRE = {H:"Yo", S:"Tú"};
+const NOMBRE = {H:"Héctor", S:"Sofía"};
 /* ================= FIN DEL BLOQUE PERSONALIZABLE ================= */
 
 const ORDEN = [7,15,1,22,10,18,3,24,12,5,20,9,14,2,17,11,23,6,19,4,13,21,8,16];
@@ -513,7 +514,7 @@ function mostrar(d){
   if(x.cifra) h = `<div class="cifra"><b>${esc(x.cifra[0])}</b><span>${esc(x.cifra[1])}</span></div>` + h;
   if(x.tipo==="audio" && x.chat) h = chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"") + `<p class="pre">${esc(x.antesAudio||"")}</p>` + h;
   if(x.tipo==="cita") h += chatHTML(x.chat) + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"")
-      + `<div class="ticket">${x.detalles.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+      + (x.antesTicket?`<p class="pre">${esc(x.antesTicket)}</p>`:"") + `<div class="ticket">${x.detalles.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
   const extraHTML = x.audioExtra ? `<div class="extra"><p class="pre">${esc(x.antesAudio||"")}</p><audio controls preload="metadata" src="${esc(x.audioExtra)}"></audio></div>` : "";
   if(x.audioExtra && !x.audioAbajo) h = `<div class="extra"><p class="pre">${esc(x.antesAudio||"")}</p><audio controls preload="metadata" src="${esc(x.audioExtra)}"></audio></div>` + h;
   if(x.tipo==="chat") h += `<div class="wa">${x.chat.map(([q,t])=>`<div class="bub ${q==="H"?"me":"her"}"><span class="who">${esc(NOMBRE[q]||q)}</span>${esc(t)}</div>`).join("")}</div>` + (x.fecha?`<p class="src">${esc(x.fecha)}</p>`:"");
